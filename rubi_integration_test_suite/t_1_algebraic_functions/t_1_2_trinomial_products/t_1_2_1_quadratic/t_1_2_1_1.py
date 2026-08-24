@@ -512,6 +512,13 @@ TEST_CASES = [
         integral=-log(2 - x)/7 + log(3*x + 1)/7,
     ),
     RubiTestSuiteCase(
+        integrand=1/(x**2 + 4*x + 3),
+        variable=x,
+        num_steps=3,
+        integral=-atanh(x + 2),
+        alternative_integral=log(x + 1)/2 - log(x + 3)/2,
+    ),
+    RubiTestSuiteCase(
         integrand=1/(2*x**2 + pi*x + 1),
         variable=x,
         num_steps=2,
@@ -600,6 +607,20 @@ TEST_CASES = [
         variable=x,
         num_steps=2,
         integral=atan(x*csc((-2*pi*k + pi)/n)/(a/b)**(1/n) - cot((-2*pi*k + pi)/n))*csc((-2*pi*k + pi)/n)/(a/b)**(1/n),
+    ),
+    RubiTestSuiteCase(
+        integrand=1/(a*b - b**2*x**2 + x*sqrt(-4*a*b**3 + b**2)),
+        variable=x,
+        num_steps=3,
+        integral=2*atanh((2*b**2*x - sqrt(-4*a*b**3 + b**2))/b)/b,
+        alternative_integral=-log(-2*b**2*x + b + sqrt(-4*a*b**3 + b**2))/b + log(2*b**2*x + b - sqrt(-4*a*b**3 + b**2))/b,
+    ),
+    RubiTestSuiteCase(
+        integrand=1/(a*b - b**2*x**2 - x*sqrt(-4*a*b**3 + b**2)),
+        variable=x,
+        num_steps=3,
+        integral=2*atanh((2*b**2*x + sqrt(-4*a*b**3 + b**2))/b)/b,
+        alternative_integral=-log(-2*b**2*x + b - sqrt(-4*a*b**3 + b**2))/b + log(2*b**2*x + b + sqrt(-4*a*b**3 + b**2))/b,
     ),
     RubiTestSuiteCase(
         integrand=1/(x**2 + 2*x*cos(sympy.S(1)/7) + 1),

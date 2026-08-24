@@ -86,6 +86,13 @@ TEST_CASES = [
         integral=sqrt(a)*atanh(sqrt(a)*coth(c + d*x)/sqrt(a + b*coth(c + d*x)**2 - b))/d - sqrt(b)*atanh(sqrt(b)*coth(c + d*x)/sqrt(a + b*coth(c + d*x)**2 - b))/d,
     ),
     RubiTestSuiteCase(
+        integrand=1/sqrt(a + b*csch(c + d*x)**2),
+        variable=x,
+        num_steps=3,
+        integral=atanh(sqrt(a)*coth(c + d*x)/sqrt(a + b*csch(c + d*x)**2))/(sqrt(a)*d),
+        alternative_integral=atanh(sqrt(a)*coth(c + d*x)/sqrt(a + b*coth(c + d*x)**2 - b))/(sqrt(a)*d),
+    ),
+    RubiTestSuiteCase(
         integrand=(a + b*csch(c + d*x)**2)**(sympy.S(-3)/2),
         variable=x,
         num_steps=4,

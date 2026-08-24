@@ -128,6 +128,13 @@ TEST_CASES = [
         integral=a**3*cosh(c + d*x)**3/(3*d) - a**2*(a - 3*b)*cosh(c + d*x)/d + 3*a*b*(a - b)*sech(c + d*x)/d + b**3*sech(c + d*x)**5/(5*d) + b**2*(3*a - b)*sech(c + d*x)**3/(3*d),
     ),
     RubiTestSuiteCase(
+        integrand=(a + b*sech(c + d*x)**2)**3*sinh(c + d*x)**2,
+        variable=x,
+        num_steps=6,
+        integral=-a**3/(4*d*(tanh(c + d*x) + 1)) + a**3/(4*d*(1 - tanh(c + d*x))) - 3*a**2*b*tanh(c + d*x)/d - a**2*x*(a - 6*b)/2 - b**3*tanh(c + d*x)**5/(5*d) + b**2*(3*a + b)*tanh(c + d*x)**3/(3*d),
+        alternative_integral=-a**2*x*(a - 6*b)/2 - b*(33*a - 2*b)*(a - b*tanh(c + d*x)**2 + b)*tanh(c + d*x)/(30*d) - 7*b*(a - b*tanh(c + d*x)**2 + b)**2*tanh(c + d*x)/(10*d) - b*(81*a**2 - 28*a*b - 4*b**2)*tanh(c + d*x)/(30*d) + (a - b*tanh(c + d*x)**2 + b)**3*sinh(c + d*x)*cosh(c + d*x)/(2*d),
+    ),
+    RubiTestSuiteCase(
         integrand=(a + b*sech(c + d*x)**2)**3*sinh(c + d*x),
         variable=x,
         num_steps=3,
@@ -332,10 +339,24 @@ TEST_CASES = [
         integral=b*tanh(c + d*x)*sech(c + d*x)/(2*d) + (2*a + b)*atan(sinh(c + d*x))/(2*d),
     ),
     RubiTestSuiteCase(
+        integrand=(a + b*sech(c + d*x)**2)*sech(c + d*x)**2,
+        variable=x,
+        num_steps=3,
+        integral=-b*tanh(c + d*x)**3/(3*d) + (a + b)*tanh(c + d*x)/d,
+        alternative_integral=b*tanh(c + d*x)*sech(c + d*x)**2/(3*d) + (3*a + 2*b)*tanh(c + d*x)/(3*d),
+    ),
+    RubiTestSuiteCase(
         integrand=(a + b*sech(c + d*x)**2)*sech(c + d*x)**3,
         variable=x,
         num_steps=3,
         integral=b*tanh(c + d*x)*sech(c + d*x)**3/(4*d) + (4*a + 3*b)*tanh(c + d*x)*sech(c + d*x)/(8*d) + (4*a + 3*b)*atan(sinh(c + d*x))/(8*d),
+    ),
+    RubiTestSuiteCase(
+        integrand=(a + b*sech(c + d*x)**2)*sech(c + d*x)**4,
+        variable=x,
+        num_steps=3,
+        integral=b*tanh(c + d*x)**5/(5*d) + (a + b)*tanh(c + d*x)/d - (a + 2*b)*tanh(c + d*x)**3/(3*d),
+        alternative_integral=b*tanh(c + d*x)*sech(c + d*x)**4/(5*d) - (5*a + 4*b)*tanh(c + d*x)**3/(15*d) + (5*a + 4*b)*tanh(c + d*x)/(5*d),
     ),
     RubiTestSuiteCase(
         integrand=(a + b*sech(c + d*x)**2)**2*cosh(c + d*x)**4,

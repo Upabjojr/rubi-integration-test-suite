@@ -143,12 +143,12 @@ TEST_CASES = [
         integrand=sqrt(e*tan(c + d*x))/(a + b*cos(c + d*x)),
         variable=x,
         num_steps=9,
-        integral=((Integer(-1) * ((Integer(2) * sympy.sqrt(Integer(2)) * sympy.sqrt(sympy.cos((Symbol('c') + (Symbol('d') * x)))) * sympy.Function('EllipticPi')((Integer(-1) * (sympy.sqrt(((Integer(-1) * Symbol('a')) + Symbol('b'))) * (sympy.sqrt((Symbol('a') + Symbol('b'))))**(Integer(-1)))), sympy.asin((sympy.sqrt(sympy.sin((Symbol('c') + (Symbol('d') * x)))) * (sympy.sqrt((Integer(1) + sympy.cos((Symbol('c') + (Symbol('d') * x))))))**(Integer(-1)))), Integer(-1)) * sympy.sqrt((Symbol('e') * sympy.tan((Symbol('c') + (Symbol('d') * x)))))) * ((sympy.sqrt(((Integer(-1) * Symbol('a')) + Symbol('b'))) * sympy.sqrt((Symbol('a') + Symbol('b'))) * Symbol('d') * sympy.sqrt(sympy.sin((Symbol('c') + (Symbol('d') * x))))))**(Integer(-1)))) + ((Integer(2) * sympy.sqrt(Integer(2)) * sympy.sqrt(sympy.cos((Symbol('c') + (Symbol('d') * x)))) * sympy.Function('EllipticPi')((sympy.sqrt(((Integer(-1) * Symbol('a')) + Symbol('b'))) * (sympy.sqrt((Symbol('a') + Symbol('b'))))**(Integer(-1))), sympy.asin((sympy.sqrt(sympy.sin((Symbol('c') + (Symbol('d') * x)))) * (sympy.sqrt((Integer(1) + sympy.cos((Symbol('c') + (Symbol('d') * x))))))**(Integer(-1)))), Integer(-1)) * sympy.sqrt((Symbol('e') * sympy.tan((Symbol('c') + (Symbol('d') * x)))))) * ((sympy.sqrt(((Integer(-1) * Symbol('a')) + Symbol('b'))) * sympy.sqrt((Symbol('a') + Symbol('b'))) * Symbol('d') * sympy.sqrt(sympy.sin((Symbol('c') + (Symbol('d') * x))))))**(Integer(-1)))),
+        integral=-2*sqrt(2)*sqrt(e*tan(c + d*x))*sqrt(cos(c + d*x))*elliptic_pi(-sqrt(-a + b)/sqrt(a + b), asin(sqrt(sin(c + d*x))/sqrt(cos(c + d*x) + 1)), -1)/(d*sqrt(-a + b)*sqrt(a + b)*sqrt(sin(c + d*x))) + 2*sqrt(2)*sqrt(e*tan(c + d*x))*sqrt(cos(c + d*x))*elliptic_pi(sqrt(-a + b)/sqrt(a + b), asin(sqrt(sin(c + d*x))/sqrt(cos(c + d*x) + 1)), -1)/(d*sqrt(-a + b)*sqrt(a + b)*sqrt(sin(c + d*x))),
     ),
     RubiTestSuiteCase(
         integrand=(g*tan(e + f*x))**p*(a + b*cos(e + f*x))**m,
         variable=x,
         num_steps=1,
-        integral=(((Symbol('g') * sympy.cot((Symbol('e') + (Symbol('f') * x)))))**(Symbol('p')) * ((Symbol('g') * sympy.tan((Symbol('e') + (Symbol('f') * x)))))**(Symbol('p')) * sympy.Function('Unintegrable')((((Symbol('a') + (Symbol('b') * sympy.cos((Symbol('e') + (Symbol('f') * x))))))**(Symbol('m')) * (((Symbol('g') * sympy.cot((Symbol('e') + (Symbol('f') * x)))))**(Symbol('p')))**(Integer(-1))), x)),
+        integral=(g*tan(e + f*x))**p*(g*cot(e + f*x))**p*sympy.Function('Unintegrable')((a + b*cos(e + f*x))**m/(g*cot(e + f*x))**p, x),
     ),
 ]

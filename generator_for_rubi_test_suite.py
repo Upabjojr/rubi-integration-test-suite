@@ -30,9 +30,13 @@ from sympy.parsing.mathematica import MathematicaParser
 
 from sympy_wolfram import ffl_to_sympy_short_code
 from sympy_wolfram.interpreter import FFLConverter
+from sympy_wolfram.objects import rewrite_as_standard_sympy
 
 
-_NUMERIC_PREFIX = __import__('re').compile(r"^([\d]+(?:\.[\d]+)*)\s*(.*)")
+# The optional trailing letter ("5.1.4a", "5.1.4b") is part of the section number:
+# without it both files sanitize to t_5_1_4.py and the second silently overwrites
+# the first (three such pairs, ~1.5k cases lost).
+_NUMERIC_PREFIX = __import__('re').compile(r"^([\d]+(?:\.[\d]+)*[a-z]?)\s*(.*)")
 
 # The emitted tests are written against a single canonical variable ``x``,
 # which is therefore externally bound rather than a pattern wildcard.
@@ -102,16 +106,22 @@ def _try_int(val: Any) -> Optional[int]:
         return None
 
 
-def _extract_cases(exprs: List, converter: FFLConverter) -> Tuple[List[Tuple], int, set[str]]:
+def _extract_cases(exprs: List, converter: FFLConverter,
+                   rewrite: Any = None) -> Tuple[List[Tuple], int, set[str]]:
     cases: List[Tuple] = []
     all_symbols = set()
     skipped = 0
     for ffl in exprs:
-        if not (isinstance(ffl, list) and len(ffl) == 5 and ffl[0] == 'List'):
+        # {integrand, variable, steps, antiderivative} plus, in some files, a fifth
+        # element: an alternative form of the antiderivative.
+        if not (isinstance(ffl, list) and len(ffl) in (5, 6) and ffl[0] == 'List'):
             skipped += 1
             continue
-        _, integrand_ffl, variable_ffl, num_steps_raw, integral_ffl = ffl
-        num_steps = _try_int(num_steps_raw)
+        _, integrand_ffl, variable_ffl, num_steps_raw, integral_ffl = ffl[:5]
+        alt_ffl = ffl[5] if len(ffl) == 6 else None
+        # The step count is occasionally If[$VersionNumber >= 9, 3, 4]; preprocess
+        # picks the first branch, as it does everywhere else.
+        num_steps = _try_int(converter.preprocess_test_ffl(num_steps_raw))
         if num_steps is None:
             skipped += 1
             continue
@@ -121,16 +131,23 @@ def _extract_cases(exprs: List, converter: FFLConverter) -> Tuple[List[Tuple], i
             integral_ffl_p = converter.preprocess_test_ffl(integral_ffl)
             # Convert to short code strings in one pass; simplify_code validates
             # via its internal eval round-trip and falls back to verbose code.
-            i_code, _, __, i_symbols = ffl_to_sympy_short_code(integrand_ffl_p, _RESERVED)
-            v_code, _, __, v_symbols = ffl_to_sympy_short_code(variable_ffl_p, _RESERVED)
-            r_code, _, __, r_symbols = ffl_to_sympy_short_code(integral_ffl_p, _RESERVED)
+            # `rewrite` (when set) turns Wolfram runtime nodes into their standard
+            # SymPy equivalents before printing (Gamma[a, z] -> uppergamma(a, z)).
+            i_code, _, i_symbols = ffl_to_sympy_short_code(integrand_ffl_p, _RESERVED, rewrite=rewrite)
+            v_code, _, v_symbols = ffl_to_sympy_short_code(variable_ffl_p, _RESERVED, rewrite=rewrite)
+            r_code, _, r_symbols = ffl_to_sympy_short_code(integral_ffl_p, _RESERVED, rewrite=rewrite)
             all_symbols.update(i_symbols)
             all_symbols.update(v_symbols)
             all_symbols.update(r_symbols)
+            alt_code = None
+            if alt_ffl is not None:
+                alt_ffl_p = converter.preprocess_test_ffl(alt_ffl)
+                alt_code, _, alt_symbols = ffl_to_sympy_short_code(alt_ffl_p, _RESERVED, rewrite=rewrite)
+                all_symbols.update(alt_symbols)
         except Exception:
             skipped += 1
             continue
-        cases.append((i_code, v_code, num_steps, r_code))
+        cases.append((i_code, v_code, num_steps, r_code, alt_code))
     return cases, skipped, all_symbols
 
 
@@ -138,6 +155,8 @@ _BASE_OBJECTS = """\
 # -*- coding: utf-8 -*-
 \"\"\"Core objects for generated Rubi test-suite cases.\"\"\"
 from __future__ import annotations
+
+from typing import Optional
 
 from pydantic import BaseModel, ConfigDict
 from sympy import Expr as SymPyExpr
@@ -152,6 +171,8 @@ class RubiTestSuiteCase(BaseModel):
     variable: SymPySymbol
     num_steps: int
     integral: SymPyExpr
+    #: An alternative form of the antiderivative, where the source gives one.
+    alternative_integral: Optional[SymPyExpr] = None
 """
 
 _PKG_INIT = '"""Generated Rubi MathematicaSyntaxTestSuite modules."""\n'
@@ -178,8 +199,21 @@ def _render_symbol_declarations(symbol_names: List[str]) -> List[str]:
     ]
 
 
+_WOLFRAM_NODE_RE = None
+
+
+def _uses_wolfram_nodes(cases: list[Tuple]) -> bool:
+    """True if any rendered case calls a node of the sympy_wolfram runtime library."""
+    global _WOLFRAM_NODE_RE
+    if _WOLFRAM_NODE_RE is None:
+        re = __import__('re')
+        names = sorted(FFLConverter.wolfram_library_names(), key=len, reverse=True)
+        _WOLFRAM_NODE_RE = re.compile(r'(?<![\w.])(?:%s)\(' % '|'.join(map(re.escape, names)))
+    return any(_WOLFRAM_NODE_RE.search(code) for case in cases for code in (case[0], case[1], case[3], case[4] or ''))
+
+
 def _render_module(cases: list[Tuple], rel_source: str, converter: FFLConverter, symbol_set: set[str]) -> str:
-    # cases: (integrand_code, variable_code, num_steps, integral_code) — already rendered.
+    # cases: (integrand_code, variable_code, num_steps, integral_code, alt_code|None) — already rendered.
     # Symbol names are collected from the converter's eval_ns (accumulated during _extract_cases).
     symbol_names = sorted(_collect_symbols_from_ns(converter.eval_ns))
     lines = [
@@ -192,38 +226,51 @@ def _render_module(cases: list[Tuple], rel_source: str, converter: FFLConverter,
         'from sympy import *',
         'import sympy',
         '',
-        '# The Wolfram runtime library. Any head this project implements keeps its own',
-        '# node rather than being renamed to a SymPy function that merely looks',
-        '# equivalent -- SymPy applies its own eager-evaluation rules, not Mathematica\'s.',
-        'from sympy_wolfram.objects import *  # noqa: F401,F403',
-        'from sympy_wolfram.mathematica_functions import *  # noqa: F401,F403',
-        '',
+    ]
+    if _uses_wolfram_nodes(cases):
+        # Only emitted when a case actually needs it, so the corpus does not depend
+        # on sympy_wolfram unless a head has no standard SymPy equivalent (or the
+        # generator was run with --keep-wolfram-nodes).
+        lines.extend([
+            '# The Wolfram runtime library: heads with no standard SymPy equivalent (or,',
+            '# with --keep-wolfram-nodes, every head this library implements) are emitted',
+            '# as its nodes rather than renamed to a SymPy function that merely looks',
+            '# equivalent -- SymPy applies its own eager-evaluation rules, not Mathematica\'s.',
+            'from sympy_wolfram.objects import *  # noqa: F401,F403',
+            'from sympy_wolfram.mathematica_functions import *  # noqa: F401,F403',
+            '',
+        ])
+    lines.extend([
         'from rubi_integration_test_suite.base_test_objects import RubiTestSuiteCase',
         '',
         f'SOURCE_FILE = {rel_source!r}',
         '',
-    ]
+    ])
     lines.extend(_render_symbol_declarations(symbol_names))
     lines.extend(_render_symbol_declarations(sorted(symbol_set)))
     lines.extend([
         '# Third tuple element: number of Rubi integration steps used.',
         'TEST_CASES = [',
     ])
-    for i_code, v_code, num_steps, r_code in cases:
+    for i_code, v_code, num_steps, r_code, alt_code in cases:
+        alt_line = f'        alternative_integral={alt_code},\n' if alt_code is not None else ''
         lines.append(
             '    RubiTestSuiteCase(\n'
             f'        integrand={i_code},\n'
             f'        variable={v_code},\n'
             f'        num_steps={num_steps},\n'
             f'        integral={r_code},\n'
+            f'{alt_line}'
             '    ),'
         )
     lines.append(']\n')
     return '\n'.join(lines)
 
 
-def generate_test_suite(source_root: Path, output_root: Path) -> List[Tuple]:
+def generate_test_suite(source_root: Path, output_root: Path,
+                        keep_wolfram_nodes: bool = False) -> List[Tuple]:
     output_root.mkdir(parents=True, exist_ok=True)
+    rewrite = None if keep_wolfram_nodes else rewrite_as_standard_sympy
     (output_root / '__init__.py').write_text(_PKG_INIT, encoding='utf-8', newline="\n")
     (output_root / 'base_test_objects.py').write_text(_BASE_OBJECTS, encoding='utf-8', newline="\n")
 
@@ -237,7 +284,7 @@ def generate_test_suite(source_root: Path, output_root: Path) -> List[Tuple]:
         if parse_error:
             cases, skipped, symbol_set = [], 0, set()
         else:
-            cases, skipped, symbol_set = _extract_cases(ffl_exprs or [], converter)
+            cases, skipped, symbol_set = _extract_cases(ffl_exprs or [], converter, rewrite)
 
         out = _output_path(src, source_root, output_root)
         out.parent.mkdir(parents=True, exist_ok=True)
@@ -273,6 +320,13 @@ def _build_parser() -> argparse.ArgumentParser:
         metavar='PATH',
         help='Override output directory (default: rubi_integration_test_suite/ next to this script).',
     )
+    ap.add_argument(
+        '--keep-wolfram-nodes',
+        action='store_true',
+        help='Emit sympy_wolfram nodes (Gamma, ProductLog, Zeta, ...) instead of rewriting '
+             'them to standard SymPy (gamma/uppergamma, LambertW, zeta, ...). The corpus '
+             'then depends on sympy_wolfram at import time.',
+    )
     return ap
 
 
@@ -283,7 +337,7 @@ def main() -> None:
     if not source_root.exists():
         raise SystemExit(f'ERROR: path not found: {source_root}')
 
-    default_out = Path(__file__).resolve().parent.parent / 'rubi_integration_test_suite'
+    default_out = Path(__file__).resolve().parent / 'rubi_integration_test_suite'
     output_root = args.output_root.resolve() if args.output_root else default_out
 
     print(f'SymPy   {sympy.__version__}')
@@ -291,7 +345,8 @@ def main() -> None:
     print(f'Output  {output_root}')
     print()
 
-    stats = generate_test_suite(source_root, output_root)
+    stats = generate_test_suite(source_root, output_root,
+                                keep_wolfram_nodes=args.keep_wolfram_nodes)
 
     total_cases = sum(s[2] for s in stats)
     total_skipped = sum(s[3] for s in stats)

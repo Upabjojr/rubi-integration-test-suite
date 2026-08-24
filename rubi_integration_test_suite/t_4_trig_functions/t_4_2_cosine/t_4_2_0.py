@@ -1742,6 +1742,13 @@ TEST_CASES = [
         integral=a*b*(a*cos(e + f*x))**(m - 1)*(b*csc(e + f*x))**(n - 1)*(cos(e + f*x)**2)**(sympy.S.Half - m/2)*hyper((sympy.S.Half - m/2, sympy.S.Half - n/2), (sympy.S(3)/2 - n/2,), sin(e + f*x)**2)/(f*(1 - n)),
     ),
     RubiTestSuiteCase(
+        integrand=(a*cos(e + f*x))**m*(b*csc(e + f*x))**(sympy.S(7)/2),
+        variable=x,
+        num_steps=2,
+        integral=-b**3*(a*cos(e + f*x))**(m + 1)*sqrt(b*csc(e + f*x))*(sin(e + f*x)**2)**(sympy.S(1)/4)*hyper((sympy.S(9)/4, m/2 + sympy.S.Half), (m/2 + sympy.S(3)/2,), cos(e + f*x)**2)/(a*f*(m + 1)),
+        alternative_integral=-b*(a*cos(e + f*x))**(m + 1)*(b*csc(e + f*x))**(sympy.S(5)/2)*(sin(e + f*x)**2)**(sympy.S(5)/4)*hyper((sympy.S(9)/4, m/2 + sympy.S.Half), (m/2 + sympy.S(3)/2,), cos(e + f*x)**2)/(a*f*(m + 1)),
+    ),
+    RubiTestSuiteCase(
         integrand=(a*cos(e + f*x))**m*(b*csc(e + f*x))**(sympy.S(5)/2),
         variable=x,
         num_steps=2,
@@ -1770,5 +1777,12 @@ TEST_CASES = [
         variable=x,
         num_steps=2,
         integral=-(a*cos(e + f*x))**(m + 1)*hyper((sympy.S(-1)/4, m/2 + sympy.S.Half), (m/2 + sympy.S(3)/2,), cos(e + f*x)**2)/(a*b*f*sqrt(b*csc(e + f*x))*(m + 1)*(sin(e + f*x)**2)**(sympy.S(1)/4)),
+    ),
+    RubiTestSuiteCase(
+        integrand=(a*cos(e + f*x))**m/(b*csc(e + f*x))**(sympy.S(5)/2),
+        variable=x,
+        num_steps=2,
+        integral=-(a*cos(e + f*x))**(m + 1)*sqrt(b*csc(e + f*x))*(sin(e + f*x)**2)**(sympy.S(1)/4)*hyper((sympy.S(-3)/4, m/2 + sympy.S.Half), (m/2 + sympy.S(3)/2,), cos(e + f*x)**2)/(a*b**3*f*(m + 1)),
+        alternative_integral=-(a*cos(e + f*x))**(m + 1)*hyper((sympy.S(-3)/4, m/2 + sympy.S.Half), (m/2 + sympy.S(3)/2,), cos(e + f*x)**2)/(a*b*f*(b*csc(e + f*x))**(sympy.S(3)/2)*(m + 1)*(sin(e + f*x)**2)**(sympy.S(3)/4)),
     ),
 ]

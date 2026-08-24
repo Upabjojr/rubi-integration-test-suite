@@ -1970,6 +1970,13 @@ TEST_CASES = [
         integral=-2/(b*f*sqrt(b*tan(e + f*x))*sqrt(d*sec(e + f*x))) - 4*sqrt(b*tan(e + f*x))*elliptic_e(e/2 + f*x/2 - pi/4, 2)/(b**2*f*sqrt(d*sec(e + f*x))*sqrt(sin(e + f*x))),
     ),
     RubiTestSuiteCase(
+        integrand=1/((b*tan(e + f*x))**(sympy.S(3)/2)*(d*sec(e + f*x))**(sympy.S(3)/2)),
+        variable=x,
+        num_steps=2,
+        integral=2/(3*b*f*sqrt(b*tan(e + f*x))*(d*sec(e + f*x))**(sympy.S(3)/2)) - 8*sqrt(d*sec(e + f*x))/(3*b*d**2*f*sqrt(b*tan(e + f*x))),
+        alternative_integral=-2/(b*f*sqrt(b*tan(e + f*x))*(d*sec(e + f*x))**(sympy.S(3)/2)) - 8*(b*tan(e + f*x))**(sympy.S(3)/2)/(3*b**3*f*(d*sec(e + f*x))**(sympy.S(3)/2)),
+    ),
+    RubiTestSuiteCase(
         integrand=1/((b*tan(e + f*x))**(sympy.S(3)/2)*(d*sec(e + f*x))**(sympy.S(5)/2)),
         variable=x,
         num_steps=5,

@@ -371,7 +371,7 @@ TEST_CASES = [
         integrand=(a + c*x**(2*n))**p*(d + e*x**n)**q,
         variable=x,
         num_steps=0,
-        integral=sympy.Function('Unintegrable')((((Symbol('d') + (Symbol('e') * (x)**(Symbol('n')))))**(Symbol('q')) * ((Symbol('a') + (Symbol('c') * (x)**((Integer(2) * Symbol('n'))))))**(Symbol('p'))), x),
+        integral=sympy.Function('Unintegrable')((a + c*x**(2*n))**p*(d + e*x**n)**q, x),
     ),
     RubiTestSuiteCase(
         integrand=(a + c*x**(2*n))**p*(d + e*x**n)**3,
@@ -557,7 +557,7 @@ TEST_CASES = [
         integrand=(d + e*x**n)**q*(a + b*x**n + c*x**(2*n))**p,
         variable=x,
         num_steps=0,
-        integral=sympy.Function('Unintegrable')((((Symbol('d') + (Symbol('e') * (x)**(Symbol('n')))))**(Symbol('q')) * ((Symbol('a') + (Symbol('b') * (x)**(Symbol('n'))) + (Symbol('c') * (x)**((Integer(2) * Symbol('n'))))))**(Symbol('p'))), x),
+        integral=sympy.Function('Unintegrable')((d + e*x**n)**q*(a + b*x**n + c*x**(2*n))**p, x),
     ),
     RubiTestSuiteCase(
         integrand=(d + e*x**n)**3*(a + b*x**n + c*x**(2*n))**p,
@@ -581,18 +581,18 @@ TEST_CASES = [
         integrand=(a + b*x**n + c*x**(2*n))**p/(d + e*x**n),
         variable=x,
         num_steps=0,
-        integral=sympy.Function('Unintegrable')((((Symbol('a') + (Symbol('b') * (x)**(Symbol('n'))) + (Symbol('c') * (x)**((Integer(2) * Symbol('n'))))))**(Symbol('p')) * ((Symbol('d') + (Symbol('e') * (x)**(Symbol('n')))))**(Integer(-1))), x),
+        integral=sympy.Function('Unintegrable')((a + b*x**n + c*x**(2*n))**p/(d + e*x**n), x),
     ),
     RubiTestSuiteCase(
         integrand=(a + b*x**n + c*x**(2*n))**p/(d + e*x**n)**2,
         variable=x,
         num_steps=0,
-        integral=sympy.Function('Unintegrable')((((Symbol('a') + (Symbol('b') * (x)**(Symbol('n'))) + (Symbol('c') * (x)**((Integer(2) * Symbol('n'))))))**(Symbol('p')) * (((Symbol('d') + (Symbol('e') * (x)**(Symbol('n')))))**(Integer(2)))**(Integer(-1))), x),
+        integral=sympy.Function('Unintegrable')((a + b*x**n + c*x**(2*n))**p/(d + e*x**n)**2, x),
     ),
     RubiTestSuiteCase(
         integrand=(a + b*x**n + c*x**(2*n))**p/(d + e*x**n)**3,
         variable=x,
         num_steps=0,
-        integral=sympy.Function('Unintegrable')((((Symbol('a') + (Symbol('b') * (x)**(Symbol('n'))) + (Symbol('c') * (x)**((Integer(2) * Symbol('n'))))))**(Symbol('p')) * (((Symbol('d') + (Symbol('e') * (x)**(Symbol('n')))))**(Integer(3)))**(Integer(-1))), x),
+        integral=sympy.Function('Unintegrable')((a + b*x**n + c*x**(2*n))**p/(d + e*x**n)**3, x),
     ),
 ]

@@ -128,6 +128,13 @@ TEST_CASES = [
         integral=-b**3*sech(c + d*x)**5/(5*d) + b**2*(3*a + 4*b)*sech(c + d*x)**3/(3*d) - 3*b*(a + b)*(a + 2*b)*sech(c + d*x)/d + (a + b)**3*cosh(c + d*x)**3/(3*d) - (a + b)**2*(a + 4*b)*cosh(c + d*x)/d,
     ),
     RubiTestSuiteCase(
+        integrand=(a + b*tanh(c + d*x)**2)**3*sinh(c + d*x)**2,
+        variable=x,
+        num_steps=6,
+        integral=b**3*tanh(c + d*x)**5/(5*d) + b**2*(3*a + 2*b)*tanh(c + d*x)**3/(3*d) + 3*b*(a + b)**2*tanh(c + d*x)/d - x*(a + b)**2*(a + 7*b)/2 - (a + b)**3/(4*d*(tanh(c + d*x) + 1)) + (a + b)**3/(4*d*(1 - tanh(c + d*x))),
+        alternative_integral=7*b*(a + b*tanh(c + d*x)**2)**2*tanh(c + d*x)/(10*d) + b*(a + b*tanh(c + d*x)**2)*(33*a + 35*b)*tanh(c + d*x)/(30*d) + b*(81*a**2 + 190*a*b + 105*b**2)*tanh(c + d*x)/(30*d) - x*(a + b)**2*(a + 7*b)/2 + (a + b*tanh(c + d*x)**2)**3*sinh(c + d*x)*cosh(c + d*x)/(2*d),
+    ),
+    RubiTestSuiteCase(
         integrand=(a + b*tanh(c + d*x)**2)**3*sinh(c + d*x),
         variable=x,
         num_steps=3,
@@ -350,10 +357,24 @@ TEST_CASES = [
         integral=-a*coth(c + d*x)**3/(3*d) + a*coth(c + d*x)/d + b*log(tanh(c + d*x))/d - b*tanh(c + d*x)**2/(2*d),
     ),
     RubiTestSuiteCase(
+        integrand=(a + b*tanh(c + d*x)**3)**2*sinh(c + d*x)**4,
+        variable=x,
+        num_steps=8,
+        integral=6*a*b*log(cosh(c + d*x))/d - a*b*tanh(c + d*x)**2/d - b**2*tanh(c + d*x)**5/(5*d) - b**2*tanh(c + d*x)**3/d - 6*b**2*tanh(c + d*x)/d + x*(3*a**2/8 + 63*b**2/8) + (a**2 + 2*a*b*tanh(c + d*x) + b**2)*sinh(c + d*x)*cosh(c + d*x)**3/(4*d) - (5*a**2 + 20*a*b*tanh(c + d*x) + 17*b**2)*sinh(c + d*x)*cosh(c + d*x)/(8*d),
+        alternative_integral=-3*a*b*tanh(c + d*x)**2/d - b**2*tanh(c + d*x)**5/(5*d) - b**2*tanh(c + d*x)**3/d - (3*a**2 + 63*b**2)*tanh(c + d*x)/(8*d) + (2*a*b + (a**2 + b**2)*tanh(c + d*x))*sinh(c + d*x)**4/(4*d) - (a**2 + 16*a*b*tanh(c + d*x) + 13*b**2)*sinh(c + d*x)**2*tanh(c + d*x)/(8*d) + (3*a**2 - 48*a*b + 63*b**2)*log(tanh(c + d*x) + 1)/(16*d) - (3*a**2 + 48*a*b + 63*b**2)*log(1 - tanh(c + d*x))/(16*d),
+    ),
+    RubiTestSuiteCase(
         integrand=(a + b*tanh(c + d*x)**3)**2*sinh(c + d*x)**3,
         variable=x,
         num_steps=12,
         integral=a**2*cosh(c + d*x)**3/(3*d) - a**2*cosh(c + d*x)/d - a*b*sinh(c + d*x)**3*tanh(c + d*x)**2/d + 5*a*b*sinh(c + d*x)**3/(3*d) - 5*a*b*sinh(c + d*x)/d + 5*a*b*atan(sinh(c + d*x))/d + b**2*cosh(c + d*x)**3/(3*d) - 4*b**2*cosh(c + d*x)/d - b**2*sech(c + d*x)**5/(5*d) + 4*b**2*sech(c + d*x)**3/(3*d) - 6*b**2*sech(c + d*x)/d,
+    ),
+    RubiTestSuiteCase(
+        integrand=(a + b*tanh(c + d*x)**3)**2*sinh(c + d*x)**2,
+        variable=x,
+        num_steps=7,
+        integral=-4*a*b*log(cosh(c + d*x))/d + a*b*tanh(c + d*x)**2/d + b**2*tanh(c + d*x)**5/(5*d) + 2*b**2*tanh(c + d*x)**3/(3*d) + 3*b**2*tanh(c + d*x)/d + x*(-a**2/2 - 7*b**2/2) + (a**2 + 2*a*b*tanh(c + d*x) + b**2)*sinh(c + d*x)*cosh(c + d*x)/(2*d),
+        alternative_integral=a*b*tanh(c + d*x)**2/d + b**2*tanh(c + d*x)**5/(5*d) + 2*b**2*tanh(c + d*x)**3/(3*d) - (a - 7*b)*(a - b)*log(tanh(c + d*x) + 1)/(4*d) + (a + b)*(a + 7*b)*log(1 - tanh(c + d*x))/(4*d) + (a**2 + 7*b**2)*tanh(c + d*x)/(2*d) + (2*a*b + (a**2 + b**2)*tanh(c + d*x))*sinh(c + d*x)**2/(2*d),
     ),
     RubiTestSuiteCase(
         integrand=(a + b*tanh(c + d*x)**3)**2*sinh(c + d*x),
@@ -386,10 +407,24 @@ TEST_CASES = [
         integral=-a**2*coth(c + d*x)**3/(3*d) + a**2*coth(c + d*x)/d + 2*a*b*log(tanh(c + d*x))/d - a*b*tanh(c + d*x)**2/d - b**2*tanh(c + d*x)**5/(5*d) + b**2*tanh(c + d*x)**3/(3*d),
     ),
     RubiTestSuiteCase(
+        integrand=(a + b*tanh(c + d*x)**3)**3*sinh(c + d*x)**4,
+        variable=x,
+        num_steps=8,
+        integral=-3*a*b**2*tanh(c + d*x)**5/(5*d) - 3*a*b**2*tanh(c + d*x)**3/d - 18*a*b**2*tanh(c + d*x)/d + 3*a*x*(a**2 + 63*b**2)/8 - b**3*tanh(c + d*x)**8/(8*d) - b**3*tanh(c + d*x)**6/(2*d) - 3*b**3*tanh(c + d*x)**4/(2*d) + 3*b*(3*a**2 + 5*b**2)*log(cosh(c + d*x))/d - b*(3*a**2 + 10*b**2)*tanh(c + d*x)**2/(2*d) + (a*(a**2 + 3*b**2) + b*(3*a**2 + b**2)*tanh(c + d*x))*sinh(c + d*x)*cosh(c + d*x)**3/(4*d) - (a*(5*a**2 + 51*b**2) + 2*b*(15*a**2 + 11*b**2)*tanh(c + d*x))*sinh(c + d*x)*cosh(c + d*x)/(8*d),
+        alternative_integral=-3*a*b**2*tanh(c + d*x)**5/(5*d) - 3*a*b**2*tanh(c + d*x)**3/d - 3*a*(a**2 + 63*b**2)*tanh(c + d*x)/(8*d) - b**3*tanh(c + d*x)**8/(8*d) - b**3*tanh(c + d*x)**6/(2*d) - 3*b**3*tanh(c + d*x)**4/(2*d) - 3*b*(3*a**2 + 5*b**2)*tanh(c + d*x)**2/(2*d) + (3*a - 3*b)*(a**2 - 23*a*b + 40*b**2)*log(tanh(c + d*x) + 1)/(16*d) - (3*a + 3*b)*(a**2 + 23*a*b + 40*b**2)*log(1 - tanh(c + d*x))/(16*d) - (a*(a**2 + 39*b**2) + 4*b*(6*a**2 + 5*b**2)*tanh(c + d*x))*sinh(c + d*x)**2*tanh(c + d*x)/(8*d) + (a*(a**2 + 3*b**2)*tanh(c + d*x) + b*(3*a**2 + b**2))*sinh(c + d*x)**4/(4*d),
+    ),
+    RubiTestSuiteCase(
         integrand=(a + b*tanh(c + d*x)**3)**3*sinh(c + d*x)**3,
         variable=x,
         num_steps=20,
         integral=a**3*cosh(c + d*x)**3/(3*d) - a**3*cosh(c + d*x)/d - 3*a**2*b*sinh(c + d*x)**3*tanh(c + d*x)**2/(2*d) + 5*a**2*b*sinh(c + d*x)**3/(2*d) - 15*a**2*b*sinh(c + d*x)/(2*d) + 15*a**2*b*atan(sinh(c + d*x))/(2*d) + a*b**2*cosh(c + d*x)**3/d - 12*a*b**2*cosh(c + d*x)/d - 3*a*b**2*sech(c + d*x)**5/(5*d) + 4*a*b**2*sech(c + d*x)**3/d - 18*a*b**2*sech(c + d*x)/d - b**3*sinh(c + d*x)**3*tanh(c + d*x)**8/(8*d) - 11*b**3*sinh(c + d*x)**3*tanh(c + d*x)**6/(48*d) - 33*b**3*sinh(c + d*x)**3*tanh(c + d*x)**4/(64*d) - 231*b**3*sinh(c + d*x)**3*tanh(c + d*x)**2/(128*d) + 385*b**3*sinh(c + d*x)**3/(128*d) - 1155*b**3*sinh(c + d*x)/(128*d) + 1155*b**3*atan(sinh(c + d*x))/(128*d),
+    ),
+    RubiTestSuiteCase(
+        integrand=(a + b*tanh(c + d*x)**3)**3*sinh(c + d*x)**2,
+        variable=x,
+        num_steps=7,
+        integral=3*a*b**2*tanh(c + d*x)**5/(5*d) + 2*a*b**2*tanh(c + d*x)**3/d + 9*a*b**2*tanh(c + d*x)/d - a*x*(a**2 + 21*b**2)/2 + b**3*tanh(c + d*x)**8/(8*d) + b**3*tanh(c + d*x)**6/(3*d) + 3*b**3*tanh(c + d*x)**4/(4*d) + b*(3*a**2 + 4*b**2)*tanh(c + d*x)**2/(2*d) - b*(6*a**2 + 5*b**2)*log(cosh(c + d*x))/d + (a*(a**2 + 3*b**2) + b*(3*a**2 + b**2)*tanh(c + d*x))*sinh(c + d*x)*cosh(c + d*x)/(2*d),
+        alternative_integral=3*a*b**2*tanh(c + d*x)**5/(5*d) + 2*a*b**2*tanh(c + d*x)**3/d + a*(a**2 + 21*b**2)*tanh(c + d*x)/(2*d) + b**3*tanh(c + d*x)**8/(8*d) + b**3*tanh(c + d*x)**6/(3*d) + 3*b**3*tanh(c + d*x)**4/(4*d) + b*(3*a**2 + 4*b**2)*tanh(c + d*x)**2/(2*d) - (a - 10*b)*(a - b)**2*log(tanh(c + d*x) + 1)/(4*d) + (a + b)**2*(a + 10*b)*log(1 - tanh(c + d*x))/(4*d) + (a*(a**2 + 3*b**2)*tanh(c + d*x) + b*(3*a**2 + b**2))*sinh(c + d*x)**2/(2*d),
     ),
     RubiTestSuiteCase(
         integrand=(a + b*tanh(c + d*x)**3)**3*sinh(c + d*x),
@@ -431,7 +466,7 @@ TEST_CASES = [
         integrand=sinh(c + d*x)**3/(a + b*tanh(c + d*x)**3),
         variable=x,
         num_steps=0,
-        integral=(sympy.I * sympy.Function('Unintegrable')((((Integer(-1) * sympy.I) * (sympy.sinh((Symbol('c') + (Symbol('d') * x))))**(Integer(3))) * ((Symbol('a') + (Symbol('b') * (sympy.tanh((Symbol('c') + (Symbol('d') * x))))**(Integer(3)))))**(Integer(-1))), x)),
+        integral=I*sympy.Function('Unintegrable')(-I*sinh(c + d*x)**3/(a + b*tanh(c + d*x)**3), x),
     ),
     RubiTestSuiteCase(
         integrand=sinh(c + d*x)**2/(a + b*tanh(c + d*x)**3),
@@ -443,13 +478,13 @@ TEST_CASES = [
         integrand=sinh(c + d*x)/(a + b*tanh(c + d*x)**3),
         variable=x,
         num_steps=0,
-        integral=((Integer(-1) * sympy.I) * sympy.Function('Unintegrable')(((sympy.I * sympy.sinh((Symbol('c') + (Symbol('d') * x)))) * ((Symbol('a') + (Symbol('b') * (sympy.tanh((Symbol('c') + (Symbol('d') * x))))**(Integer(3)))))**(Integer(-1))), x)),
+        integral=-I*sympy.Function('Unintegrable')(I*sinh(c + d*x)/(a + b*tanh(c + d*x)**3), x),
     ),
     RubiTestSuiteCase(
         integrand=csch(c + d*x)/(a + b*tanh(c + d*x)**3),
         variable=x,
         num_steps=0,
-        integral=(sympy.I * sympy.Function('Unintegrable')((((Integer(-1) * sympy.I) * sympy.csch((Symbol('c') + (Symbol('d') * x)))) * ((Symbol('a') + (Symbol('b') * (sympy.tanh((Symbol('c') + (Symbol('d') * x))))**(Integer(3)))))**(Integer(-1))), x)),
+        integral=I*sympy.Function('Unintegrable')(-I*csch(c + d*x)/(a + b*tanh(c + d*x)**3), x),
     ),
     RubiTestSuiteCase(
         integrand=csch(c + d*x)**2/(a + b*tanh(c + d*x)**3),
@@ -461,7 +496,7 @@ TEST_CASES = [
         integrand=csch(c + d*x)**3/(a + b*tanh(c + d*x)**3),
         variable=x,
         num_steps=0,
-        integral=((Integer(-1) * sympy.I) * sympy.Function('Unintegrable')(((sympy.I * (sympy.csch((Symbol('c') + (Symbol('d') * x))))**(Integer(3))) * ((Symbol('a') + (Symbol('b') * (sympy.tanh((Symbol('c') + (Symbol('d') * x))))**(Integer(3)))))**(Integer(-1))), x)),
+        integral=-I*sympy.Function('Unintegrable')(I*csch(c + d*x)**3/(a + b*tanh(c + d*x)**3), x),
     ),
     RubiTestSuiteCase(
         integrand=csch(c + d*x)**4/(a + b*tanh(c + d*x)**3),
@@ -1524,6 +1559,13 @@ TEST_CASES = [
         variable=x,
         num_steps=3,
         integral=sqrt(2)*atan(sqrt(2)*tanh(x)/sqrt(-tanh(x)**2 - 1))/2,
+    ),
+    RubiTestSuiteCase(
+        integrand=(a + b*tanh(c + d*x)**3)**2,
+        variable=x,
+        num_steps=6,
+        integral=2*a*b*log(cosh(c + d*x))/d - a*b*tanh(c + d*x)**2/d - b**2*tanh(c + d*x)**5/(5*d) - b**2*tanh(c + d*x)**3/(3*d) - b**2*tanh(c + d*x)/d + x*(a**2 + b**2),
+        alternative_integral=-a*b*tanh(c + d*x)**2/d - b**2*tanh(c + d*x)**5/(5*d) - b**2*tanh(c + d*x)**3/(3*d) - b**2*tanh(c + d*x)/d + (a - b)**2*log(tanh(c + d*x) + 1)/(2*d) - (a + b)**2*log(1 - tanh(c + d*x))/(2*d),
     ),
     RubiTestSuiteCase(
         integrand=1/(tanh(x)**3 + 1),

@@ -128,6 +128,20 @@ TEST_CASES = [
         integral=a*csc(x)**4/(4*b**2) + a*(a**2 - 3*b**2)*csc(x)**2/(2*b**4) - csc(x)**5/(5*b) - (a**2 - 3*b**2)*csc(x)**3/(3*b**3) - (a**4 - 3*a**2*b**2 + 3*b**4)*csc(x)/b**5 - log(sin(x))/a + (a**2 - b**2)**3*log(a + b*csc(x))/(a*b**6),
     ),
     RubiTestSuiteCase(
+        integrand=tan(x)**4/(a + b*csc(x)),
+        variable=x,
+        num_steps=16,
+        integral=a*b**2*tan(x)/(a**2 - b**2)**2 + a*tan(x)**3/(3*a**2 - 3*b**2) - a*tan(x)/(a**2 - b**2) - b**3*sec(x)/(a**2 - b**2)**2 - b*sec(x)**3/(3*a**2 - 3*b**2) + b*sec(x)/(a**2 - b**2) + 2*b**5*atanh((a + b*tan(x/2))/sqrt(a**2 - b**2))/(a*(a**2 - b**2)**(sympy.S(5)/2)) + x/a,
+        alternative_integral=-a*b**2*x/(a**2 - b**2)**2 + a*b**2*tan(x)/(a**2 - b**2)**2 + a*x/(a**2 - b**2) + a*tan(x)**3/(3*a**2 - 3*b**2) - a*tan(x)/(a**2 - b**2) - b**3*sec(x)/(a**2 - b**2)**2 - b*sec(x)**3/(3*a**2 - 3*b**2) + b*sec(x)/(a**2 - b**2) + 2*b**5*atanh((a + b*tan(x/2))/sqrt(a**2 - b**2))/(a*(a**2 - b**2)**(sympy.S(5)/2)) + b**4*x/(a*(a**2 - b**2)**2),
+    ),
+    RubiTestSuiteCase(
+        integrand=tan(x)**2/(a + b*csc(x)),
+        variable=x,
+        num_steps=10,
+        integral=a*tan(x)/(a**2 - b**2) - b*sec(x)/(a**2 - b**2) + 2*b**3*atanh((a + b*tan(x/2))/sqrt(a**2 - b**2))/(a*(a**2 - b**2)**(sympy.S(3)/2)) - x/a,
+        alternative_integral=-a*x/(a**2 - b**2) + a*tan(x)/(a**2 - b**2) - b*sec(x)/(a**2 - b**2) + 2*b**3*atanh((a + b*tan(x/2))/sqrt(a**2 - b**2))/(a*(a**2 - b**2)**(sympy.S(3)/2)) + b**2*x/(a*(a**2 - b**2)),
+    ),
+    RubiTestSuiteCase(
         integrand=cot(x)**2/(a + b*csc(x)),
         variable=x,
         num_steps=8,

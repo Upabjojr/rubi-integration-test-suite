@@ -1061,7 +1061,7 @@ TEST_CASES = [
         integrand=(d*sin(e + f*x))**m*(a + b*tan(e + f*x)**n)**p,
         variable=x,
         num_steps=0,
-        integral=sympy.Function('Unintegrable')((((Symbol('d') * sympy.sin((Symbol('e') + (Symbol('f') * x)))))**(Symbol('m')) * ((Symbol('a') + (Symbol('b') * (sympy.tan((Symbol('e') + (Symbol('f') * x))))**(Symbol('n')))))**(Symbol('p'))), x),
+        integral=sympy.Function('Unintegrable')((d*sin(e + f*x))**m*(a + b*tan(e + f*x)**n)**p, x),
     ),
     RubiTestSuiteCase(
         integrand=(b*tan(e + f*x)**2)**p*(d*cos(e + f*x))**m,
@@ -1085,7 +1085,7 @@ TEST_CASES = [
         integrand=(d*cos(e + f*x))**m*(a + b*(c*tan(e + f*x))**n)**p,
         variable=x,
         num_steps=1,
-        integral=(((Symbol('d') * sympy.cos((Symbol('e') + (Symbol('f') * x)))))**(Symbol('m')) * ((sympy.sec((Symbol('e') + (Symbol('f') * x))) * (Symbol('d'))**(Integer(-1))))**(Symbol('m')) * sympy.Function('Unintegrable')((((Symbol('a') + (Symbol('b') * ((Symbol('c') * sympy.tan((Symbol('e') + (Symbol('f') * x)))))**(Symbol('n')))))**(Symbol('p')) * (((sympy.sec((Symbol('e') + (Symbol('f') * x))) * (Symbol('d'))**(Integer(-1))))**(Symbol('m')))**(Integer(-1))), x)),
+        integral=(sec(e + f*x)/d)**m*(d*cos(e + f*x))**m*sympy.Function('Unintegrable')((a + b*(c*tan(e + f*x))**n)**p/(sec(e + f*x)/d)**m, x),
     ),
     RubiTestSuiteCase(
         integrand=(a*tan(c + d*x)**2 + a)**4,
@@ -2339,13 +2339,13 @@ TEST_CASES = [
         integrand=sqrt(a + b*tan(c + d*x)**4),
         variable=x,
         num_steps=8,
-        integral=(((sympy.sqrt((Symbol('a') + Symbol('b'))) * sympy.atan(((sympy.sqrt((Symbol('a') + Symbol('b'))) * sympy.tan((Symbol('c') + (Symbol('d') * x)))) * (sympy.sqrt((Symbol('a') + (Symbol('b') * (sympy.tan((Symbol('c') + (Symbol('d') * x))))**(Integer(4))))))**(Integer(-1))))) * ((Integer(2) * Symbol('d')))**(Integer(-1))) + ((sympy.sqrt(Symbol('b')) * sympy.tan((Symbol('c') + (Symbol('d') * x))) * sympy.sqrt((Symbol('a') + (Symbol('b') * (sympy.tan((Symbol('c') + (Symbol('d') * x))))**(Integer(4)))))) * ((Symbol('d') * (sympy.sqrt(Symbol('a')) + (sympy.sqrt(Symbol('b')) * (sympy.tan((Symbol('c') + (Symbol('d') * x))))**(Integer(2))))))**(Integer(-1))) + (Integer(-1) * (((Symbol('a'))**((Integer(4))**(Integer(-1))) * (Symbol('b'))**((Integer(4))**(Integer(-1))) * sympy.elliptic_e((Integer(2) * sympy.atan((((Symbol('b'))**((Integer(4))**(Integer(-1))) * sympy.tan((Symbol('c') + (Symbol('d') * x)))) * ((Symbol('a'))**((Integer(4))**(Integer(-1))))**(Integer(-1))))), (Integer(2))**(Integer(-1))) * (sympy.sqrt(Symbol('a')) + (sympy.sqrt(Symbol('b')) * (sympy.tan((Symbol('c') + (Symbol('d') * x))))**(Integer(2)))) * sympy.sqrt(((Symbol('a') + (Symbol('b') * (sympy.tan((Symbol('c') + (Symbol('d') * x))))**(Integer(4)))) * (((sympy.sqrt(Symbol('a')) + (sympy.sqrt(Symbol('b')) * (sympy.tan((Symbol('c') + (Symbol('d') * x))))**(Integer(2)))))**(Integer(2)))**(Integer(-1))))) * ((Symbol('d') * sympy.sqrt((Symbol('a') + (Symbol('b') * (sympy.tan((Symbol('c') + (Symbol('d') * x))))**(Integer(4)))))))**(Integer(-1)))) + (((sympy.sqrt(Symbol('a')) + (Integer(-1) * sympy.sqrt(Symbol('b')))) * (Symbol('b'))**((Integer(4))**(Integer(-1))) * sympy.elliptic_f((Integer(2) * sympy.atan((((Symbol('b'))**((Integer(4))**(Integer(-1))) * sympy.tan((Symbol('c') + (Symbol('d') * x)))) * ((Symbol('a'))**((Integer(4))**(Integer(-1))))**(Integer(-1))))), (Integer(2))**(Integer(-1))) * (sympy.sqrt(Symbol('a')) + (sympy.sqrt(Symbol('b')) * (sympy.tan((Symbol('c') + (Symbol('d') * x))))**(Integer(2)))) * sympy.sqrt(((Symbol('a') + (Symbol('b') * (sympy.tan((Symbol('c') + (Symbol('d') * x))))**(Integer(4)))) * (((sympy.sqrt(Symbol('a')) + (sympy.sqrt(Symbol('b')) * (sympy.tan((Symbol('c') + (Symbol('d') * x))))**(Integer(2)))))**(Integer(2)))**(Integer(-1))))) * ((Integer(2) * (Symbol('a'))**((Integer(4))**(Integer(-1))) * Symbol('d') * sympy.sqrt((Symbol('a') + (Symbol('b') * (sympy.tan((Symbol('c') + (Symbol('d') * x))))**(Integer(4)))))))**(Integer(-1))) + (Integer(-1) * (((Symbol('b'))**((Integer(4))**(Integer(-1))) * (Symbol('a') + Symbol('b')) * sympy.elliptic_f((Integer(2) * sympy.atan((((Symbol('b'))**((Integer(4))**(Integer(-1))) * sympy.tan((Symbol('c') + (Symbol('d') * x)))) * ((Symbol('a'))**((Integer(4))**(Integer(-1))))**(Integer(-1))))), (Integer(2))**(Integer(-1))) * (sympy.sqrt(Symbol('a')) + (sympy.sqrt(Symbol('b')) * (sympy.tan((Symbol('c') + (Symbol('d') * x))))**(Integer(2)))) * sympy.sqrt(((Symbol('a') + (Symbol('b') * (sympy.tan((Symbol('c') + (Symbol('d') * x))))**(Integer(4)))) * (((sympy.sqrt(Symbol('a')) + (sympy.sqrt(Symbol('b')) * (sympy.tan((Symbol('c') + (Symbol('d') * x))))**(Integer(2)))))**(Integer(2)))**(Integer(-1))))) * ((Integer(2) * (Symbol('a'))**((Integer(4))**(Integer(-1))) * (sympy.sqrt(Symbol('a')) + (Integer(-1) * sympy.sqrt(Symbol('b')))) * Symbol('d') * sympy.sqrt((Symbol('a') + (Symbol('b') * (sympy.tan((Symbol('c') + (Symbol('d') * x))))**(Integer(4)))))))**(Integer(-1)))) + (((sympy.sqrt(Symbol('a')) + sympy.sqrt(Symbol('b'))) * (Symbol('a') + Symbol('b')) * sympy.Function('EllipticPi')((Integer(-1) * (((sympy.sqrt(Symbol('a')) + (Integer(-1) * sympy.sqrt(Symbol('b')))))**(Integer(2)) * ((Integer(4) * sympy.sqrt(Symbol('a')) * sympy.sqrt(Symbol('b'))))**(Integer(-1)))), (Integer(2) * sympy.atan((((Symbol('b'))**((Integer(4))**(Integer(-1))) * sympy.tan((Symbol('c') + (Symbol('d') * x)))) * ((Symbol('a'))**((Integer(4))**(Integer(-1))))**(Integer(-1))))), (Integer(2))**(Integer(-1))) * (sympy.sqrt(Symbol('a')) + (sympy.sqrt(Symbol('b')) * (sympy.tan((Symbol('c') + (Symbol('d') * x))))**(Integer(2)))) * sympy.sqrt(((Symbol('a') + (Symbol('b') * (sympy.tan((Symbol('c') + (Symbol('d') * x))))**(Integer(4)))) * (((sympy.sqrt(Symbol('a')) + (sympy.sqrt(Symbol('b')) * (sympy.tan((Symbol('c') + (Symbol('d') * x))))**(Integer(2)))))**(Integer(2)))**(Integer(-1))))) * ((Integer(4) * (Symbol('a'))**((Integer(4))**(Integer(-1))) * (sympy.sqrt(Symbol('a')) + (Integer(-1) * sympy.sqrt(Symbol('b')))) * (Symbol('b'))**((Integer(4))**(Integer(-1))) * Symbol('d') * sympy.sqrt((Symbol('a') + (Symbol('b') * (sympy.tan((Symbol('c') + (Symbol('d') * x))))**(Integer(4)))))))**(Integer(-1)))),
+        integral=-a**(sympy.S(1)/4)*b**(sympy.S(1)/4)*sqrt((a + b*tan(c + d*x)**4)/(sqrt(a) + sqrt(b)*tan(c + d*x)**2)**2)*(sqrt(a) + sqrt(b)*tan(c + d*x)**2)*elliptic_e(2*atan(b**(sympy.S(1)/4)*tan(c + d*x)/a**(sympy.S(1)/4)), sympy.S.Half)/(d*sqrt(a + b*tan(c + d*x)**4)) + sqrt(b)*sqrt(a + b*tan(c + d*x)**4)*tan(c + d*x)/(d*(sqrt(a) + sqrt(b)*tan(c + d*x)**2)) + sqrt(a + b)*atan(sqrt(a + b)*tan(c + d*x)/sqrt(a + b*tan(c + d*x)**4))/(2*d) + b**(sympy.S(1)/4)*sqrt((a + b*tan(c + d*x)**4)/(sqrt(a) + sqrt(b)*tan(c + d*x)**2)**2)*(sqrt(a) - sqrt(b))*(sqrt(a) + sqrt(b)*tan(c + d*x)**2)*elliptic_f(2*atan(b**(sympy.S(1)/4)*tan(c + d*x)/a**(sympy.S(1)/4)), sympy.S.Half)/(2*a**(sympy.S(1)/4)*d*sqrt(a + b*tan(c + d*x)**4)) - b**(sympy.S(1)/4)*sqrt((a + b*tan(c + d*x)**4)/(sqrt(a) + sqrt(b)*tan(c + d*x)**2)**2)*(sqrt(a) + sqrt(b)*tan(c + d*x)**2)*(a + b)*elliptic_f(2*atan(b**(sympy.S(1)/4)*tan(c + d*x)/a**(sympy.S(1)/4)), sympy.S.Half)/(2*a**(sympy.S(1)/4)*d*(sqrt(a) - sqrt(b))*sqrt(a + b*tan(c + d*x)**4)) + sqrt((a + b*tan(c + d*x)**4)/(sqrt(a) + sqrt(b)*tan(c + d*x)**2)**2)*(sqrt(a) + sqrt(b))*(sqrt(a) + sqrt(b)*tan(c + d*x)**2)*(a + b)*elliptic_pi(-(sqrt(a) - sqrt(b))**2/(4*sqrt(a)*sqrt(b)), 2*atan(b**(sympy.S(1)/4)*tan(c + d*x)/a**(sympy.S(1)/4)), sympy.S.Half)/(4*a**(sympy.S(1)/4)*b**(sympy.S(1)/4)*d*(sqrt(a) - sqrt(b))*sqrt(a + b*tan(c + d*x)**4)),
     ),
     RubiTestSuiteCase(
         integrand=1/sqrt(a + b*tan(c + d*x)**4),
         variable=x,
         num_steps=4,
-        integral=((sympy.atan(((sympy.sqrt((Symbol('a') + Symbol('b'))) * sympy.tan((Symbol('c') + (Symbol('d') * x)))) * (sympy.sqrt((Symbol('a') + (Symbol('b') * (sympy.tan((Symbol('c') + (Symbol('d') * x))))**(Integer(4))))))**(Integer(-1)))) * ((Integer(2) * sympy.sqrt((Symbol('a') + Symbol('b'))) * Symbol('d')))**(Integer(-1))) + (Integer(-1) * (((Symbol('b'))**((Integer(4))**(Integer(-1))) * sympy.elliptic_f((Integer(2) * sympy.atan((((Symbol('b'))**((Integer(4))**(Integer(-1))) * sympy.tan((Symbol('c') + (Symbol('d') * x)))) * ((Symbol('a'))**((Integer(4))**(Integer(-1))))**(Integer(-1))))), (Integer(2))**(Integer(-1))) * (sympy.sqrt(Symbol('a')) + (sympy.sqrt(Symbol('b')) * (sympy.tan((Symbol('c') + (Symbol('d') * x))))**(Integer(2)))) * sympy.sqrt(((Symbol('a') + (Symbol('b') * (sympy.tan((Symbol('c') + (Symbol('d') * x))))**(Integer(4)))) * (((sympy.sqrt(Symbol('a')) + (sympy.sqrt(Symbol('b')) * (sympy.tan((Symbol('c') + (Symbol('d') * x))))**(Integer(2)))))**(Integer(2)))**(Integer(-1))))) * ((Integer(2) * (Symbol('a'))**((Integer(4))**(Integer(-1))) * (sympy.sqrt(Symbol('a')) + (Integer(-1) * sympy.sqrt(Symbol('b')))) * Symbol('d') * sympy.sqrt((Symbol('a') + (Symbol('b') * (sympy.tan((Symbol('c') + (Symbol('d') * x))))**(Integer(4)))))))**(Integer(-1)))) + (((sympy.sqrt(Symbol('a')) + sympy.sqrt(Symbol('b'))) * sympy.Function('EllipticPi')((Integer(-1) * (((sympy.sqrt(Symbol('a')) + (Integer(-1) * sympy.sqrt(Symbol('b')))))**(Integer(2)) * ((Integer(4) * sympy.sqrt(Symbol('a')) * sympy.sqrt(Symbol('b'))))**(Integer(-1)))), (Integer(2) * sympy.atan((((Symbol('b'))**((Integer(4))**(Integer(-1))) * sympy.tan((Symbol('c') + (Symbol('d') * x)))) * ((Symbol('a'))**((Integer(4))**(Integer(-1))))**(Integer(-1))))), (Integer(2))**(Integer(-1))) * (sympy.sqrt(Symbol('a')) + (sympy.sqrt(Symbol('b')) * (sympy.tan((Symbol('c') + (Symbol('d') * x))))**(Integer(2)))) * sympy.sqrt(((Symbol('a') + (Symbol('b') * (sympy.tan((Symbol('c') + (Symbol('d') * x))))**(Integer(4)))) * (((sympy.sqrt(Symbol('a')) + (sympy.sqrt(Symbol('b')) * (sympy.tan((Symbol('c') + (Symbol('d') * x))))**(Integer(2)))))**(Integer(2)))**(Integer(-1))))) * ((Integer(4) * (Symbol('a'))**((Integer(4))**(Integer(-1))) * (sympy.sqrt(Symbol('a')) + (Integer(-1) * sympy.sqrt(Symbol('b')))) * (Symbol('b'))**((Integer(4))**(Integer(-1))) * Symbol('d') * sympy.sqrt((Symbol('a') + (Symbol('b') * (sympy.tan((Symbol('c') + (Symbol('d') * x))))**(Integer(4)))))))**(Integer(-1)))),
+        integral=atan(sqrt(a + b)*tan(c + d*x)/sqrt(a + b*tan(c + d*x)**4))/(2*d*sqrt(a + b)) - b**(sympy.S(1)/4)*sqrt((a + b*tan(c + d*x)**4)/(sqrt(a) + sqrt(b)*tan(c + d*x)**2)**2)*(sqrt(a) + sqrt(b)*tan(c + d*x)**2)*elliptic_f(2*atan(b**(sympy.S(1)/4)*tan(c + d*x)/a**(sympy.S(1)/4)), sympy.S.Half)/(2*a**(sympy.S(1)/4)*d*(sqrt(a) - sqrt(b))*sqrt(a + b*tan(c + d*x)**4)) + sqrt((a + b*tan(c + d*x)**4)/(sqrt(a) + sqrt(b)*tan(c + d*x)**2)**2)*(sqrt(a) + sqrt(b))*(sqrt(a) + sqrt(b)*tan(c + d*x)**2)*elliptic_pi(-(sqrt(a) - sqrt(b))**2/(4*sqrt(a)*sqrt(b)), 2*atan(b**(sympy.S(1)/4)*tan(c + d*x)/a**(sympy.S(1)/4)), sympy.S.Half)/(4*a**(sympy.S(1)/4)*b**(sympy.S(1)/4)*d*(sqrt(a) - sqrt(b))*sqrt(a + b*tan(c + d*x)**4)),
     ),
     RubiTestSuiteCase(
         integrand=sqrt(a + b*tan(x)**4)*tan(x)**3,
@@ -2369,7 +2369,7 @@ TEST_CASES = [
         integrand=sqrt(a + b*tan(x)**4)*tan(x)**2,
         variable=x,
         num_steps=12,
-        integral=(((Integer(-1) * (Integer(2))**(Integer(-1))) * sympy.sqrt((Symbol('a') + Symbol('b'))) * sympy.atan(((sympy.sqrt((Symbol('a') + Symbol('b'))) * sympy.tan(x)) * (sympy.sqrt((Symbol('a') + (Symbol('b') * (sympy.tan(x))**(Integer(4))))))**(Integer(-1))))) + ((Integer(3))**(Integer(-1)) * sympy.tan(x) * sympy.sqrt((Symbol('a') + (Symbol('b') * (sympy.tan(x))**(Integer(4)))))) + (Integer(-1) * ((sympy.sqrt(Symbol('b')) * sympy.tan(x) * sympy.sqrt((Symbol('a') + (Symbol('b') * (sympy.tan(x))**(Integer(4)))))) * ((sympy.sqrt(Symbol('a')) + (sympy.sqrt(Symbol('b')) * (sympy.tan(x))**(Integer(2)))))**(Integer(-1)))) + (((Symbol('a'))**((Integer(4))**(Integer(-1))) * (Symbol('b'))**((Integer(4))**(Integer(-1))) * sympy.elliptic_e((Integer(2) * sympy.atan((((Symbol('b'))**((Integer(4))**(Integer(-1))) * sympy.tan(x)) * ((Symbol('a'))**((Integer(4))**(Integer(-1))))**(Integer(-1))))), (Integer(2))**(Integer(-1))) * (sympy.sqrt(Symbol('a')) + (sympy.sqrt(Symbol('b')) * (sympy.tan(x))**(Integer(2)))) * sympy.sqrt(((Symbol('a') + (Symbol('b') * (sympy.tan(x))**(Integer(4)))) * (((sympy.sqrt(Symbol('a')) + (sympy.sqrt(Symbol('b')) * (sympy.tan(x))**(Integer(2)))))**(Integer(2)))**(Integer(-1))))) * (sympy.sqrt((Symbol('a') + (Symbol('b') * (sympy.tan(x))**(Integer(4))))))**(Integer(-1))) + (((Symbol('a'))**((Integer(3) * (Integer(4))**(Integer(-1)))) * sympy.elliptic_f((Integer(2) * sympy.atan((((Symbol('b'))**((Integer(4))**(Integer(-1))) * sympy.tan(x)) * ((Symbol('a'))**((Integer(4))**(Integer(-1))))**(Integer(-1))))), (Integer(2))**(Integer(-1))) * (sympy.sqrt(Symbol('a')) + (sympy.sqrt(Symbol('b')) * (sympy.tan(x))**(Integer(2)))) * sympy.sqrt(((Symbol('a') + (Symbol('b') * (sympy.tan(x))**(Integer(4)))) * (((sympy.sqrt(Symbol('a')) + (sympy.sqrt(Symbol('b')) * (sympy.tan(x))**(Integer(2)))))**(Integer(2)))**(Integer(-1))))) * ((Integer(3) * (Symbol('b'))**((Integer(4))**(Integer(-1))) * sympy.sqrt((Symbol('a') + (Symbol('b') * (sympy.tan(x))**(Integer(4)))))))**(Integer(-1))) + (Integer(-1) * (((sympy.sqrt(Symbol('a')) + (Integer(-1) * sympy.sqrt(Symbol('b')))) * (Symbol('b'))**((Integer(4))**(Integer(-1))) * sympy.elliptic_f((Integer(2) * sympy.atan((((Symbol('b'))**((Integer(4))**(Integer(-1))) * sympy.tan(x)) * ((Symbol('a'))**((Integer(4))**(Integer(-1))))**(Integer(-1))))), (Integer(2))**(Integer(-1))) * (sympy.sqrt(Symbol('a')) + (sympy.sqrt(Symbol('b')) * (sympy.tan(x))**(Integer(2)))) * sympy.sqrt(((Symbol('a') + (Symbol('b') * (sympy.tan(x))**(Integer(4)))) * (((sympy.sqrt(Symbol('a')) + (sympy.sqrt(Symbol('b')) * (sympy.tan(x))**(Integer(2)))))**(Integer(2)))**(Integer(-1))))) * ((Integer(2) * (Symbol('a'))**((Integer(4))**(Integer(-1))) * sympy.sqrt((Symbol('a') + (Symbol('b') * (sympy.tan(x))**(Integer(4)))))))**(Integer(-1)))) + (((Symbol('b'))**((Integer(4))**(Integer(-1))) * (Symbol('a') + Symbol('b')) * sympy.elliptic_f((Integer(2) * sympy.atan((((Symbol('b'))**((Integer(4))**(Integer(-1))) * sympy.tan(x)) * ((Symbol('a'))**((Integer(4))**(Integer(-1))))**(Integer(-1))))), (Integer(2))**(Integer(-1))) * (sympy.sqrt(Symbol('a')) + (sympy.sqrt(Symbol('b')) * (sympy.tan(x))**(Integer(2)))) * sympy.sqrt(((Symbol('a') + (Symbol('b') * (sympy.tan(x))**(Integer(4)))) * (((sympy.sqrt(Symbol('a')) + (sympy.sqrt(Symbol('b')) * (sympy.tan(x))**(Integer(2)))))**(Integer(2)))**(Integer(-1))))) * ((Integer(2) * (Symbol('a'))**((Integer(4))**(Integer(-1))) * (sympy.sqrt(Symbol('a')) + (Integer(-1) * sympy.sqrt(Symbol('b')))) * sympy.sqrt((Symbol('a') + (Symbol('b') * (sympy.tan(x))**(Integer(4)))))))**(Integer(-1))) + (Integer(-1) * (((sympy.sqrt(Symbol('a')) + sympy.sqrt(Symbol('b'))) * (Symbol('a') + Symbol('b')) * sympy.Function('EllipticPi')((Integer(-1) * (((sympy.sqrt(Symbol('a')) + (Integer(-1) * sympy.sqrt(Symbol('b')))))**(Integer(2)) * ((Integer(4) * sympy.sqrt(Symbol('a')) * sympy.sqrt(Symbol('b'))))**(Integer(-1)))), (Integer(2) * sympy.atan((((Symbol('b'))**((Integer(4))**(Integer(-1))) * sympy.tan(x)) * ((Symbol('a'))**((Integer(4))**(Integer(-1))))**(Integer(-1))))), (Integer(2))**(Integer(-1))) * (sympy.sqrt(Symbol('a')) + (sympy.sqrt(Symbol('b')) * (sympy.tan(x))**(Integer(2)))) * sympy.sqrt(((Symbol('a') + (Symbol('b') * (sympy.tan(x))**(Integer(4)))) * (((sympy.sqrt(Symbol('a')) + (sympy.sqrt(Symbol('b')) * (sympy.tan(x))**(Integer(2)))))**(Integer(2)))**(Integer(-1))))) * ((Integer(4) * (Symbol('a'))**((Integer(4))**(Integer(-1))) * (sympy.sqrt(Symbol('a')) + (Integer(-1) * sympy.sqrt(Symbol('b')))) * (Symbol('b'))**((Integer(4))**(Integer(-1))) * sympy.sqrt((Symbol('a') + (Symbol('b') * (sympy.tan(x))**(Integer(4)))))))**(Integer(-1))))),
+        integral=a**(sympy.S(3)/4)*sqrt((a + b*tan(x)**4)/(sqrt(a) + sqrt(b)*tan(x)**2)**2)*(sqrt(a) + sqrt(b)*tan(x)**2)*elliptic_f(2*atan(b**(sympy.S(1)/4)*tan(x)/a**(sympy.S(1)/4)), sympy.S.Half)/(3*b**(sympy.S(1)/4)*sqrt(a + b*tan(x)**4)) + a**(sympy.S(1)/4)*b**(sympy.S(1)/4)*sqrt((a + b*tan(x)**4)/(sqrt(a) + sqrt(b)*tan(x)**2)**2)*(sqrt(a) + sqrt(b)*tan(x)**2)*elliptic_e(2*atan(b**(sympy.S(1)/4)*tan(x)/a**(sympy.S(1)/4)), sympy.S.Half)/sqrt(a + b*tan(x)**4) - sqrt(b)*sqrt(a + b*tan(x)**4)*tan(x)/(sqrt(a) + sqrt(b)*tan(x)**2) - sqrt(a + b)*atan(sqrt(a + b)*tan(x)/sqrt(a + b*tan(x)**4))/2 + sqrt(a + b*tan(x)**4)*tan(x)/3 - b**(sympy.S(1)/4)*sqrt((a + b*tan(x)**4)/(sqrt(a) + sqrt(b)*tan(x)**2)**2)*(sqrt(a) - sqrt(b))*(sqrt(a) + sqrt(b)*tan(x)**2)*elliptic_f(2*atan(b**(sympy.S(1)/4)*tan(x)/a**(sympy.S(1)/4)), sympy.S.Half)/(2*a**(sympy.S(1)/4)*sqrt(a + b*tan(x)**4)) + b**(sympy.S(1)/4)*sqrt((a + b*tan(x)**4)/(sqrt(a) + sqrt(b)*tan(x)**2)**2)*(sqrt(a) + sqrt(b)*tan(x)**2)*(a + b)*elliptic_f(2*atan(b**(sympy.S(1)/4)*tan(x)/a**(sympy.S(1)/4)), sympy.S.Half)/(2*a**(sympy.S(1)/4)*(sqrt(a) - sqrt(b))*sqrt(a + b*tan(x)**4)) - sqrt((a + b*tan(x)**4)/(sqrt(a) + sqrt(b)*tan(x)**2)**2)*(sqrt(a) + sqrt(b))*(sqrt(a) + sqrt(b)*tan(x)**2)*(a + b)*elliptic_pi(-(sqrt(a) - sqrt(b))**2/(4*sqrt(a)*sqrt(b)), 2*atan(b**(sympy.S(1)/4)*tan(x)/a**(sympy.S(1)/4)), sympy.S.Half)/(4*a**(sympy.S(1)/4)*b**(sympy.S(1)/4)*(sqrt(a) - sqrt(b))*sqrt(a + b*tan(x)**4)),
     ),
     RubiTestSuiteCase(
         integrand=(a + b*tan(x)**4)**(sympy.S(3)/2)*tan(x)**3,
@@ -2411,7 +2411,7 @@ TEST_CASES = [
         integrand=tan(x)**2/sqrt(a + b*tan(x)**4),
         variable=x,
         num_steps=4,
-        integral=((Integer(-1) * (sympy.atan(((sympy.sqrt((Symbol('a') + Symbol('b'))) * sympy.tan(x)) * (sympy.sqrt((Symbol('a') + (Symbol('b') * (sympy.tan(x))**(Integer(4))))))**(Integer(-1)))) * ((Integer(2) * sympy.sqrt((Symbol('a') + Symbol('b')))))**(Integer(-1)))) + (((Symbol('a'))**((Integer(4))**(Integer(-1))) * sympy.elliptic_f((Integer(2) * sympy.atan((((Symbol('b'))**((Integer(4))**(Integer(-1))) * sympy.tan(x)) * ((Symbol('a'))**((Integer(4))**(Integer(-1))))**(Integer(-1))))), (Integer(2))**(Integer(-1))) * (sympy.sqrt(Symbol('a')) + (sympy.sqrt(Symbol('b')) * (sympy.tan(x))**(Integer(2)))) * sympy.sqrt(((Symbol('a') + (Symbol('b') * (sympy.tan(x))**(Integer(4)))) * (((sympy.sqrt(Symbol('a')) + (sympy.sqrt(Symbol('b')) * (sympy.tan(x))**(Integer(2)))))**(Integer(2)))**(Integer(-1))))) * ((Integer(2) * (sympy.sqrt(Symbol('a')) + (Integer(-1) * sympy.sqrt(Symbol('b')))) * (Symbol('b'))**((Integer(4))**(Integer(-1))) * sympy.sqrt((Symbol('a') + (Symbol('b') * (sympy.tan(x))**(Integer(4)))))))**(Integer(-1))) + (Integer(-1) * (((sympy.sqrt(Symbol('a')) + sympy.sqrt(Symbol('b'))) * sympy.Function('EllipticPi')((Integer(-1) * (((sympy.sqrt(Symbol('a')) + (Integer(-1) * sympy.sqrt(Symbol('b')))))**(Integer(2)) * ((Integer(4) * sympy.sqrt(Symbol('a')) * sympy.sqrt(Symbol('b'))))**(Integer(-1)))), (Integer(2) * sympy.atan((((Symbol('b'))**((Integer(4))**(Integer(-1))) * sympy.tan(x)) * ((Symbol('a'))**((Integer(4))**(Integer(-1))))**(Integer(-1))))), (Integer(2))**(Integer(-1))) * (sympy.sqrt(Symbol('a')) + (sympy.sqrt(Symbol('b')) * (sympy.tan(x))**(Integer(2)))) * sympy.sqrt(((Symbol('a') + (Symbol('b') * (sympy.tan(x))**(Integer(4)))) * (((sympy.sqrt(Symbol('a')) + (sympy.sqrt(Symbol('b')) * (sympy.tan(x))**(Integer(2)))))**(Integer(2)))**(Integer(-1))))) * ((Integer(4) * (Symbol('a'))**((Integer(4))**(Integer(-1))) * (sympy.sqrt(Symbol('a')) + (Integer(-1) * sympy.sqrt(Symbol('b')))) * (Symbol('b'))**((Integer(4))**(Integer(-1))) * sympy.sqrt((Symbol('a') + (Symbol('b') * (sympy.tan(x))**(Integer(4)))))))**(Integer(-1))))),
+        integral=a**(sympy.S(1)/4)*sqrt((a + b*tan(x)**4)/(sqrt(a) + sqrt(b)*tan(x)**2)**2)*(sqrt(a) + sqrt(b)*tan(x)**2)*elliptic_f(2*atan(b**(sympy.S(1)/4)*tan(x)/a**(sympy.S(1)/4)), sympy.S.Half)/(b**(sympy.S(1)/4)*(2*sqrt(a) - 2*sqrt(b))*sqrt(a + b*tan(x)**4)) - atan(sqrt(a + b)*tan(x)/sqrt(a + b*tan(x)**4))/(2*sqrt(a + b)) - sqrt((a + b*tan(x)**4)/(sqrt(a) + sqrt(b)*tan(x)**2)**2)*(sqrt(a) + sqrt(b))*(sqrt(a) + sqrt(b)*tan(x)**2)*elliptic_pi(-(sqrt(a) - sqrt(b))**2/(4*sqrt(a)*sqrt(b)), 2*atan(b**(sympy.S(1)/4)*tan(x)/a**(sympy.S(1)/4)), sympy.S.Half)/(4*a**(sympy.S(1)/4)*b**(sympy.S(1)/4)*(sqrt(a) - sqrt(b))*sqrt(a + b*tan(x)**4)),
     ),
     RubiTestSuiteCase(
         integrand=tan(x)**3/(a + b*tan(x)**4)**(sympy.S(3)/2),
@@ -2537,7 +2537,7 @@ TEST_CASES = [
         integrand=(d*tan(e + f*x))**m*(a + b*(c*tan(e + f*x))**n)**p,
         variable=x,
         num_steps=0,
-        integral=sympy.Function('Unintegrable')((((Symbol('d') * sympy.tan((Symbol('e') + (Symbol('f') * x)))))**(Symbol('m')) * ((Symbol('a') + (Symbol('b') * ((Symbol('c') * sympy.tan((Symbol('e') + (Symbol('f') * x)))))**(Symbol('n')))))**(Symbol('p'))), x),
+        integral=sympy.Function('Unintegrable')((d*tan(e + f*x))**m*(a + b*(c*tan(e + f*x))**n)**p, x),
     ),
     RubiTestSuiteCase(
         integrand=(b*tan(e + f*x)**2)**p*(d*cot(e + f*x))**m,
@@ -2561,7 +2561,7 @@ TEST_CASES = [
         integrand=(d*cot(e + f*x))**m*(a + b*(c*tan(e + f*x))**n)**p,
         variable=x,
         num_steps=1,
-        integral=(((Symbol('d') * sympy.cot((Symbol('e') + (Symbol('f') * x)))))**(Symbol('m')) * ((sympy.tan((Symbol('e') + (Symbol('f') * x))) * (Symbol('d'))**(Integer(-1))))**(Symbol('m')) * sympy.Function('Unintegrable')((((Symbol('a') + (Symbol('b') * ((Symbol('c') * sympy.tan((Symbol('e') + (Symbol('f') * x)))))**(Symbol('n')))))**(Symbol('p')) * (((sympy.tan((Symbol('e') + (Symbol('f') * x))) * (Symbol('d'))**(Integer(-1))))**(Symbol('m')))**(Integer(-1))), x)),
+        integral=(tan(e + f*x)/d)**m*(d*cot(e + f*x))**m*sympy.Function('Unintegrable')((a + b*(c*tan(e + f*x))**n)**p/(tan(e + f*x)/d)**m, x),
     ),
     RubiTestSuiteCase(
         integrand=(a + b*tan(c + d*x)**2)*sec(c + d*x)**3,
@@ -2933,31 +2933,31 @@ TEST_CASES = [
         integrand=(d*sec(e + f*x))**m*(a + b*(c*tan(e + f*x))**n)**p,
         variable=x,
         num_steps=0,
-        integral=sympy.Function('Unintegrable')((((Symbol('d') * sympy.sec((Symbol('e') + (Symbol('f') * x)))))**(Symbol('m')) * ((Symbol('a') + (Symbol('b') * ((Symbol('c') * sympy.tan((Symbol('e') + (Symbol('f') * x)))))**(Symbol('n')))))**(Symbol('p'))), x),
+        integral=sympy.Function('Unintegrable')((d*sec(e + f*x))**m*(a + b*(c*tan(e + f*x))**n)**p, x),
     ),
     RubiTestSuiteCase(
         integrand=(a + b*(c*tan(e + f*x))**n)**p*sec(e + f*x)**3,
         variable=x,
         num_steps=0,
-        integral=sympy.Function('Unintegrable')(((sympy.sec((Symbol('e') + (Symbol('f') * x))))**(Integer(3)) * ((Symbol('a') + (Symbol('b') * ((Symbol('c') * sympy.tan((Symbol('e') + (Symbol('f') * x)))))**(Symbol('n')))))**(Symbol('p'))), x),
+        integral=sympy.Function('Unintegrable')((a + b*(c*tan(e + f*x))**n)**p*sec(e + f*x)**3, x),
     ),
     RubiTestSuiteCase(
         integrand=(a + b*(c*tan(e + f*x))**n)**p*sec(e + f*x),
         variable=x,
         num_steps=0,
-        integral=sympy.Function('Unintegrable')((sympy.sec((Symbol('e') + (Symbol('f') * x))) * ((Symbol('a') + (Symbol('b') * ((Symbol('c') * sympy.tan((Symbol('e') + (Symbol('f') * x)))))**(Symbol('n')))))**(Symbol('p'))), x),
+        integral=sympy.Function('Unintegrable')((a + b*(c*tan(e + f*x))**n)**p*sec(e + f*x), x),
     ),
     RubiTestSuiteCase(
         integrand=(a + b*(c*tan(e + f*x))**n)**p*cos(e + f*x),
         variable=x,
         num_steps=0,
-        integral=sympy.Function('Unintegrable')((sympy.cos((Symbol('e') + (Symbol('f') * x))) * ((Symbol('a') + (Symbol('b') * ((Symbol('c') * sympy.tan((Symbol('e') + (Symbol('f') * x)))))**(Symbol('n')))))**(Symbol('p'))), x),
+        integral=sympy.Function('Unintegrable')((a + b*(c*tan(e + f*x))**n)**p*cos(e + f*x), x),
     ),
     RubiTestSuiteCase(
         integrand=(a + b*(c*tan(e + f*x))**n)**p*cos(e + f*x)**3,
         variable=x,
         num_steps=0,
-        integral=sympy.Function('Unintegrable')(((sympy.cos((Symbol('e') + (Symbol('f') * x))))**(Integer(3)) * ((Symbol('a') + (Symbol('b') * ((Symbol('c') * sympy.tan((Symbol('e') + (Symbol('f') * x)))))**(Symbol('n')))))**(Symbol('p'))), x),
+        integral=sympy.Function('Unintegrable')((a + b*(c*tan(e + f*x))**n)**p*cos(e + f*x)**3, x),
     ),
     RubiTestSuiteCase(
         integrand=(a + b*(c*tan(e + f*x))**n)**p*sec(e + f*x)**6,
@@ -2981,13 +2981,13 @@ TEST_CASES = [
         integrand=(a + b*(c*tan(e + f*x))**n)**p,
         variable=x,
         num_steps=0,
-        integral=sympy.Function('Unintegrable')(((Symbol('a') + (Symbol('b') * ((Symbol('c') * sympy.tan((Symbol('e') + (Symbol('f') * x)))))**(Symbol('n')))))**(Symbol('p')), x),
+        integral=sympy.Function('Unintegrable')((a + b*(c*tan(e + f*x))**n)**p, x),
     ),
     RubiTestSuiteCase(
         integrand=(a + b*(c*tan(e + f*x))**n)**p*cos(e + f*x)**2,
         variable=x,
         num_steps=0,
-        integral=sympy.Function('Unintegrable')(((sympy.cos((Symbol('e') + (Symbol('f') * x))))**(Integer(2)) * ((Symbol('a') + (Symbol('b') * ((Symbol('c') * sympy.tan((Symbol('e') + (Symbol('f') * x)))))**(Symbol('n')))))**(Symbol('p'))), x),
+        integral=sympy.Function('Unintegrable')((a + b*(c*tan(e + f*x))**n)**p*cos(e + f*x)**2, x),
     ),
     RubiTestSuiteCase(
         integrand=(b*tan(e + f*x)**2)**p*(d*csc(e + f*x))**m,
@@ -3011,6 +3011,6 @@ TEST_CASES = [
         integrand=(d*csc(e + f*x))**m*(a + b*(c*tan(e + f*x))**n)**p,
         variable=x,
         num_steps=1,
-        integral=(((Symbol('d') * sympy.csc((Symbol('e') + (Symbol('f') * x)))))**(Symbol('m')) * ((sympy.sin((Symbol('e') + (Symbol('f') * x))) * (Symbol('d'))**(Integer(-1))))**(Symbol('m')) * sympy.Function('Unintegrable')((((Symbol('a') + (Symbol('b') * ((Symbol('c') * sympy.tan((Symbol('e') + (Symbol('f') * x)))))**(Symbol('n')))))**(Symbol('p')) * (((sympy.sin((Symbol('e') + (Symbol('f') * x))) * (Symbol('d'))**(Integer(-1))))**(Symbol('m')))**(Integer(-1))), x)),
+        integral=(sin(e + f*x)/d)**m*(d*csc(e + f*x))**m*sympy.Function('Unintegrable')((a + b*(c*tan(e + f*x))**n)**p/(sin(e + f*x)/d)**m, x),
     ),
 ]

@@ -359,18 +359,18 @@ TEST_CASES = [
         integrand=(a + b*csc(e + f*x))**m,
         variable=x,
         num_steps=0,
-        integral=sympy.Function('Unintegrable')(((Symbol('a') + (Symbol('b') * sympy.csc((Symbol('e') + (Symbol('f') * x))))))**(Symbol('m')), x),
+        integral=sympy.Function('Unintegrable')((a + b*csc(e + f*x))**m, x),
     ),
     RubiTestSuiteCase(
         integrand=(a + b*csc(e + f*x))**m*sin(e + f*x),
         variable=x,
         num_steps=0,
-        integral=sympy.Function('Unintegrable')((((Symbol('a') + (Symbol('b') * sympy.csc((Symbol('e') + (Symbol('f') * x))))))**(Symbol('m')) * sympy.sin((Symbol('e') + (Symbol('f') * x)))), x),
+        integral=sympy.Function('Unintegrable')((a + b*csc(e + f*x))**m*sin(e + f*x), x),
     ),
     RubiTestSuiteCase(
         integrand=(a + b*csc(e + f*x))**m*sin(e + f*x)**2,
         variable=x,
         num_steps=0,
-        integral=sympy.Function('Unintegrable')((((Symbol('a') + (Symbol('b') * sympy.csc((Symbol('e') + (Symbol('f') * x))))))**(Symbol('m')) * (sympy.sin((Symbol('e') + (Symbol('f') * x))))**(Integer(2))), x),
+        integral=sympy.Function('Unintegrable')((a + b*csc(e + f*x))**m*sin(e + f*x)**2, x),
     ),
 ]

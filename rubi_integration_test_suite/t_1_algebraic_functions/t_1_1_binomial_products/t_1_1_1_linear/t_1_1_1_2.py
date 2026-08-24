@@ -1298,6 +1298,13 @@ TEST_CASES = [
         integral=x**5/(6*a*(a + b*x)**6) + x**5/(30*a**2*(a + b*x)**5),
     ),
     RubiTestSuiteCase(
+        integrand=x**3/(a + b*x)**7,
+        variable=x,
+        num_steps=2,
+        integral=x**4/(6*a*(a + b*x)**6) + x**4/(15*a**2*(a + b*x)**5) + x**4/(60*a**3*(a + b*x)**4),
+        alternative_integral=a**3/(6*b**4*(a + b*x)**6) - 3*a**2/(5*b**4*(a + b*x)**5) + 3*a/(4*b**4*(a + b*x)**4) - 1/(3*b**4*(a + b*x)**3),
+    ),
+    RubiTestSuiteCase(
         integrand=x**2/(a + b*x)**7,
         variable=x,
         num_steps=2,
@@ -5994,6 +6001,13 @@ TEST_CASES = [
         variable=x,
         num_steps=3,
         integral=x**(m + 1)*(c*x**2)**p*(a + b*x)**n*hyper((-n, m + 2*p + 1), (m + 2*p + 2,), -b*x/a)/((1 + b*x/a)**n*(m + 2*p + 1)),
+    ),
+    RubiTestSuiteCase(
+        integrand=(c*x**2)**p*(d*x)**m*(a + b*x)**n,
+        variable=x,
+        num_steps=4,
+        integral=(c*x**2)**p*(d*x)**(m + 1)*(a + b*x)**n*hyper((-n, m + 2*p + 1), (m + 2*p + 2,), -b*x/a)/(d*(1 + b*x/a)**n*(m + 2*p + 1)),
+        alternative_integral=x*(c*x**2)**p*(d*x)**m*(a + b*x)**n*hyper((-n, m + 2*p + 1), (m + 2*p + 2,), -b*x/a)/((1 + b*x/a)**n*(m + 2*p + 1)),
     ),
     RubiTestSuiteCase(
         integrand=(a + b*x)**5/(a*d/b + d*x)**3,
@@ -11070,6 +11084,13 @@ TEST_CASES = [
         variable=x,
         num_steps=1,
         integral=x*(a + b*x)**(m + 1),
+    ),
+    RubiTestSuiteCase(
+        integrand=(a + b*x)**m*(c + d*x)**n,
+        variable=x,
+        num_steps=2,
+        integral=-(a + b*x)**(m + 1)*(c + d*x)**(n + 1)*hyper((1, m + n + 2), (n + 2,), b*(c + d*x)/(-a*d + b*c))/((n + 1)*(-a*d + b*c)),
+        alternative_integral=(a + b*x)**(m + 1)*(c + d*x)**n*hyper((-n, m + 1), (m + 2,), -d*(a + b*x)/(-a*d + b*c))/(b*(b*(c + d*x)/(-a*d + b*c))**n*(m + 1)),
     ),
     RubiTestSuiteCase(
         integrand=(a + b*x)**m*(c + d*x)**3,

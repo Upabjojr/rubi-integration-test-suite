@@ -289,4 +289,11 @@ TEST_CASES = [
         num_steps=4,
         integral=(-a + b*x**(n/2))**(1/n)*(a + b*x**(n/2))**(1/n)*(d/b**2 + c/a**2)/x - d*(-a + b*x**(n/2))**(1/n)*(a + b*x**(n/2))**(1/n)*hyper((-1/n, -1/n), (-(1 - n)/n,), b**2*x**n/a**2)/(b**2*x*(1 - b**2*x**n/a**2)**(1/n)),
     ),
+    RubiTestSuiteCase(
+        integrand=(-a + b*x**(n/2))**((1 - n)/n)*(a + b*x**(n/2))**((1 - n)/n)*(c + d*x**n)/x**2,
+        variable=x,
+        num_steps=4,
+        integral=(-a + b*x**(n/2))**(1/n)*(a + b*x**(n/2))**(1/n)*(d/b**2 + c/a**2)/x - d*(-a + b*x**(n/2))**(1/n)*(a + b*x**(n/2))**(1/n)*hyper((-1/n, -1/n), (-(1 - n)/n,), b**2*x**n/a**2)/(b**2*x*(1 - b**2*x**n/a**2)**(1/n)),
+        alternative_integral=a**2*d*(-a + b*x**(n/2))**(-1 + 1/n)*(a + b*x**(n/2))**(-1 + 1/n)*hyper((-1/n, -1/n), (-(1 - n)/n,), b**2*x**n/a**2)/(b**2*x*(1 - b**2*x**n/a**2)**((1 - n)/n)) - (-a + b*x**(n/2))**(-1 + 1/n)*(a + b*x**(n/2))**(-1 + 1/n)*(a**2 - b**2*x**n)*(d/b**2 + c/a**2)/x,
+    ),
 ]

@@ -2,6 +2,8 @@
 """Core objects for generated Rubi test-suite cases."""
 from __future__ import annotations
 
+from typing import Optional
+
 from pydantic import BaseModel, ConfigDict
 from sympy import Expr as SymPyExpr
 from sympy import Symbol as SymPySymbol
@@ -15,3 +17,5 @@ class RubiTestSuiteCase(BaseModel):
     variable: SymPySymbol
     num_steps: int
     integral: SymPyExpr
+    #: An alternative form of the antiderivative, where the source gives one.
+    alternative_integral: Optional[SymPyExpr] = None

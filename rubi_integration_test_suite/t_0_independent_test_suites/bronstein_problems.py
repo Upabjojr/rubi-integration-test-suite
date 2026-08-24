@@ -62,13 +62,13 @@ TEST_CASES = [
         integrand=x*tan(x) + tan(x)**2 + 1,
         variable=x,
         num_steps=7,
-        integral=(((sympy.I * (x)**(Integer(2))) * (Integer(2))**(Integer(-1))) + (Integer(-1) * (x * sympy.log((Integer(1) + (sympy.E)**((Integer(2) * sympy.I * x)))))) + ((Integer(2))**(Integer(-1)) * sympy.I * sympy.Function('PolyLog')(Integer(2), (Integer(-1) * (sympy.E)**((Integer(2) * sympy.I * x))))) + sympy.tan(x)),
+        integral=I*x**2/2 - x*log(exp(2*I*x) + 1) + tan(x) + I*polylog(2, -exp(2*I*x))/2,
     ),
     RubiTestSuiteCase(
         integrand=sin(x)/x,
         variable=x,
         num_steps=1,
-        integral=sympy.Function('SinIntegral')(x),
+        integral=Si(x),
     ),
     RubiTestSuiteCase(
         integrand=(5*x**2 + 3*(x + exp(x))**(sympy.S(1)/3) + (2*x**2 + 3*x)*exp(x))/(x*(x + exp(x))**(sympy.S(1)/3)),
@@ -92,7 +92,7 @@ TEST_CASES = [
         integrand=(-x**2 + 2*log(x)**2 - log(x))/(-x**2*log(x) + log(x)**3),
         variable=x,
         num_steps=6,
-        integral=(((Integer(-1) * (Integer(2))**(Integer(-1))) * sympy.log((x + (Integer(-1) * sympy.log(x))))) + ((Integer(2))**(Integer(-1)) * sympy.log((x + sympy.log(x)))) + sympy.Function('LogIntegral')(x)),
+        integral=-log(x - log(x))/2 + log(x + log(x))/2 + li(x),
     ),
     RubiTestSuiteCase(
         integrand=(x**4 - 3*x**2 + 6)/(x**6 - 5*x**4 + 5*x**2 + 4),

@@ -2204,6 +2204,13 @@ TEST_CASES = [
         integral=3*exp(x)*sin(3*x + 4)/10 + exp(x)*cos(3*x + 4)/10,
     ),
     RubiTestSuiteCase(
+        integrand=exp(x)*log(exp(x) + 1),
+        variable=x,
+        num_steps=4,
+        integral=(exp(x) + 1)*log(exp(x) + 1) - exp(x),
+        alternative_integral=exp(x)*log(exp(x) + 1) - exp(x) + log(exp(x) + 1),
+    ),
+    RubiTestSuiteCase(
         integrand=x**2*atan(x),
         variable=x,
         num_steps=4,

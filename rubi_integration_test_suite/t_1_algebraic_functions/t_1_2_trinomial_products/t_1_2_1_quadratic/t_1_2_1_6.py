@@ -788,6 +788,13 @@ TEST_CASES = [
         integral=asin(x + 2)/2 - sqrt(2)*atan(sqrt(2)*(-(x + 3)/sqrt(-x**2 - 4*x - 3) + 1)/2)/2 + sqrt(2)*atan(sqrt(2)*((x + 3)/sqrt(-x**2 - 4*x - 3) + 1)/2)/2 - atanh(x/sqrt(-x**2 - 4*x - 3))/2,
     ),
     RubiTestSuiteCase(
+        integrand=x/(sqrt(-x**2 - 4*x - 3)*(2*x**2 + 4*x + 3)),
+        variable=x,
+        num_steps=6,
+        integral=-sqrt(2)*atan(sqrt(2)*(-3*sqrt(-x - 1)/sqrt(x + 3) + 1)/2)/2 + sqrt(2)*atan(sqrt(2)*(3*sqrt(-x - 1)/sqrt(x + 3) + 1)/2)/2,
+        alternative_integral=sqrt(2)*atan(sqrt(2)*(-(x + 3)/sqrt(-x**2 - 4*x - 3) + 1)/2)/2 - sqrt(2)*atan(sqrt(2)*((x + 3)/sqrt(-x**2 - 4*x - 3) + 1)/2)/2,
+    ),
+    RubiTestSuiteCase(
         integrand=1/(sqrt(-x**2 - 4*x - 3)*(2*x**2 + 4*x + 3)),
         variable=x,
         num_steps=10,
