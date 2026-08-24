@@ -2054,6 +2054,13 @@ TEST_CASES = [
         integral=-2**(-I*n/2 + 1)*(-I*a*x + 1)**(I*n/2 + 1)*hyper((I*n/2, I*n/2 + 1), (I*n/2 + 2,), -I*a*x/2 + sympy.S.Half)/(a*(-n + 2*I)),
     ),
     RubiTestSuiteCase(
+        integrand=x**3*exp(n*atan(a*x))/(a**2*c*x**2 + c),
+        variable=x,
+        num_steps=4,
+        integral=x**2*exp(n*atan(a*x))/(2*a**2*c) - n*x*exp(n*atan(a*x))/(2*a**3*c) + I*(n**2 - 2)*exp(n*atan(a*x))*hyper((1, -I*n/2), (-I*n/2 + 1,), -exp(2*I*atan(a*x)))/(a**4*c*n) + (-I*n**2 + n + 2*I)*exp(n*atan(a*x))/(2*a**4*c*n),
+        alternative_integral=2**(-I*n/2 - 1)*(2 - n**2)*(-I*a*x + 1)**(I*n/2 + 1)*hyper((I*n/2 + 1, I*n/2 + 1), (I*n/2 + 2,), -I*a*x/2 + sympy.S.Half)/(a**4*c*(I*n + 2)) + x**2*(-I*a*x + 1)**(I*n/2)/(2*a**2*c*(I*a*x + 1)**(I*n/2)) + I*(-I*a*x + 1)**(I*n/2)*(I*a*n**2*x - n**2 - I*n + 2)/(2*a**4*c*n*(I*a*x + 1)**(I*n/2)),
+    ),
+    RubiTestSuiteCase(
         integrand=x**2*exp(n*atan(a*x))/(a**2*c*x**2 + c),
         variable=x,
         num_steps=4,
@@ -2070,6 +2077,27 @@ TEST_CASES = [
         variable=x,
         num_steps=1,
         integral=exp(n*atan(a*x))/(a*c*n),
+    ),
+    RubiTestSuiteCase(
+        integrand=exp(n*atan(a*x))/(x*(a**2*c*x**2 + c)),
+        variable=x,
+        num_steps=3,
+        integral=-2*I*exp(n*atan(a*x))*hyper((1, -I*n/2), (-I*n/2 + 1,), exp(2*I*atan(a*x)))/(c*n) + I*exp(n*atan(a*x))/(c*n),
+        alternative_integral=-2*I*(-I*a*x + 1)**(I*n/2)*hyper((1, -I*n/2), (-I*n/2 + 1,), (I*a*x + 1)/(-I*a*x + 1))/(c*n*(I*a*x + 1)**(I*n/2)) + I*(-I*a*x + 1)**(I*n/2)/(c*n*(I*a*x + 1)**(I*n/2)),
+    ),
+    RubiTestSuiteCase(
+        integrand=exp(n*atan(a*x))/(x**2*(a**2*c*x**2 + c)),
+        variable=x,
+        num_steps=5,
+        integral=-2*I*a*exp(n*atan(a*x))*hyper((1, -I*n/2), (-I*n/2 + 1,), -1 + 2*I/(a*x + I))/c + I*a*(n + I)*exp(n*atan(a*x))/(c*n) - exp(n*atan(a*x))/(c*x),
+        alternative_integral=-2*I*a*(-I*a*x + 1)**(I*n/2)*hyper((1, -I*n/2), (-I*n/2 + 1,), (I*a*x + 1)/(-I*a*x + 1))/(c*(I*a*x + 1)**(I*n/2)) - a*(-I*n + 1)*(-I*a*x + 1)**(I*n/2)/(c*n*(I*a*x + 1)**(I*n/2)) - (-I*a*x + 1)**(I*n/2)/(c*x*(I*a*x + 1)**(I*n/2)),
+    ),
+    RubiTestSuiteCase(
+        integrand=exp(n*atan(a*x))/(x**3*(a**2*c*x**2 + c)),
+        variable=x,
+        num_steps=6,
+        integral=-I*a**2*(n**2 - 2)*exp(n*atan(a*x))*hyper((1, -I*n/2), (-I*n/2 + 1,), exp(2*I*atan(a*x)))/(c*n) + I*a**2*(n**2 + I*n - 2)*exp(n*atan(a*x))/(2*c*n) - a*n*exp(n*atan(a*x))/(2*c*x) - exp(n*atan(a*x))/(2*c*x**2),
+        alternative_integral=I*a**2*(2 - n**2)*(-I*a*x + 1)**(I*n/2)*hyper((1, -I*n/2), (-I*n/2 + 1,), (I*a*x + 1)/(-I*a*x + 1))/(c*n*(I*a*x + 1)**(I*n/2)) - a**2*(-I*a*x + 1)**(I*n/2)*(-I*n**2 + n + 2*I)/(2*c*n*(I*a*x + 1)**(I*n/2)) - a*n*(-I*a*x + 1)**(I*n/2)/(2*c*x*(I*a*x + 1)**(I*n/2)) - (-I*a*x + 1)**(I*n/2)/(2*c*x**2*(I*a*x + 1)**(I*n/2)),
     ),
     RubiTestSuiteCase(
         integrand=exp(n*atan(a*x))/(a**2*c*x**2 + c)**4,

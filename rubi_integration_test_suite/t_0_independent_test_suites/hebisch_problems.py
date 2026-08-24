@@ -26,19 +26,19 @@ TEST_CASES = [
         integrand=(2 - x**2)*exp(x/(x**2 + 2))/(x**3 + 2*x),
         variable=x,
         num_steps=-5,
-        integral=sympy.Function('ExpIntegralEi')((x * ((Integer(2) + (x)**(Integer(2))))**(Integer(-1)))),
+        integral=Ei(x/(x**2 + 2)),
     ),
     RubiTestSuiteCase(
         integrand=(2*x**4 - x**3 + 3*x**2 + 2*x + 2)*exp(x/(x**2 + 2))/(x**3 + 2*x),
         variable=x,
         num_steps=-5,
-        integral=(((sympy.E)**((x * ((Integer(2) + (x)**(Integer(2))))**(Integer(-1)))) * (Integer(2) + (x)**(Integer(2)))) + sympy.Function('ExpIntegralEi')((x * ((Integer(2) + (x)**(Integer(2))))**(Integer(-1))))),
+        integral=(x**2 + 2)*exp(x/(x**2 + 2)) + Ei(x/(x**2 + 2)),
     ),
     RubiTestSuiteCase(
         integrand=(exp(x) + 1)*exp(x + exp(x))/(x + exp(x)),
         variable=x,
         num_steps=2,
-        integral=sympy.Function('ExpIntegralEi')(((sympy.E)**(x) + x)),
+        integral=Ei(x + exp(x)),
     ),
     RubiTestSuiteCase(
         integrand=(x**3 - x**2 - 3*x + 1)*exp(1/(x**2 - 1))/(x**3 - x**2 - x + 1),

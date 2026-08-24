@@ -17,6 +17,13 @@ x = symbols('x')
 # Third tuple element: number of Rubi integration steps used.
 TEST_CASES = [
     RubiTestSuiteCase(
+        integrand=log(x)*asin(x),
+        variable=x,
+        num_steps=8,
+        integral=-x*(1 - log(x))*asin(x) + sqrt(1 - x**2)*log(x) - 2*sqrt(1 - x**2) + atanh(sqrt(1 - x**2)),
+        alternative_integral=x*log(x)*asin(x) - x*asin(x) + sqrt(1 - x**2)*log(x) - 2*sqrt(1 - x**2) + atanh(sqrt(1 - x**2)),
+    ),
+    RubiTestSuiteCase(
         integrand=x*asin(x)/sqrt(1 - x**2),
         variable=x,
         num_steps=2,
@@ -65,6 +72,13 @@ TEST_CASES = [
         integral=sqrt(sec(x) - 1)*cos(x)/2 - cos(x)*atan(sqrt(sec(x) - 1)) + atan(sqrt(sec(x) - 1))/2,
     ),
     RubiTestSuiteCase(
+        integrand=x**3*exp(asin(x))/sqrt(1 - x**2),
+        variable=x,
+        num_steps=5,
+        integral=(x**3 - 3*x**2*sqrt(1 - x**2) + 3*x - 3*sqrt(1 - x**2))*exp(asin(x))/10,
+        alternative_integral=x**3*exp(asin(x))/10 - 3*x**2*sqrt(1 - x**2)*exp(asin(x))/10 + 3*x*exp(asin(x))/10 - 3*sqrt(1 - x**2)*exp(asin(x))/10,
+    ),
+    RubiTestSuiteCase(
         integrand=x*log(x + sqrt(x**2 + 1))*log(x**2 + 1)/sqrt(x**2 + 1),
         variable=x,
         num_steps=7,
@@ -81,6 +95,13 @@ TEST_CASES = [
         variable=x,
         num_steps=-32,
         integral=-sqrt(1 - x**2)*atan(x + sqrt(1 - x**2)) + log(x**4 - x**2 + 1)/8 - asin(x)/2 - sqrt(3)*atan(sqrt(3)*(2*x**2 - 1)/3)/4 + sqrt(3)*atan((sqrt(3)*x - 1)/sqrt(1 - x**2))/4 + sqrt(3)*atan((sqrt(3)*x + 1)/sqrt(1 - x**2))/4 + atanh(x*sqrt(1 - x**2))/4,
+    ),
+    RubiTestSuiteCase(
+        integrand=asin(x)/(sqrt(1 - x**2) + 1),
+        variable=x,
+        num_steps=9,
+        integral=-x*asin(x)/(sqrt(1 - x**2) + 1) - log(sqrt(1 - x**2) + 1) + asin(x)**2/2,
+        alternative_integral=-log(x) + asin(x)**2/2 - atanh(sqrt(1 - x**2)) + sqrt(1 - x**2)*asin(x)/x - asin(x)/x,
     ),
     RubiTestSuiteCase(
         integrand=log(x + sqrt(x**2 + 1))/(1 - x**2)**(sympy.S(3)/2),
@@ -123,6 +144,13 @@ TEST_CASES = [
         variable=x,
         num_steps=5,
         integral=x*sqrt(x**2 + 1)/4 - sqrt(1 - x**4)*asin(x)/2 + asinh(x)/4,
+    ),
+    RubiTestSuiteCase(
+        integrand=x**3*asec(x)/sqrt(x**4 - 1),
+        variable=x,
+        num_steps=7,
+        integral=sqrt(x**4 - 1)*asec(x)/2 + atanh(x*sqrt(1 - 1/x**2)/sqrt(x**4 - 1))/2 - sqrt(x**4 - 1)/(2*x*sqrt(1 - 1/x**2)),
+        alternative_integral=sqrt(x**4 - 1)*asec(x)/2 + sqrt(1 - x**2)*atan(sqrt(x**4 - 1)/sqrt(1 - x**2))/(2*x*sqrt(1 - 1/x**2)) - sqrt(x**4 - 1)/(2*x*sqrt(1 - 1/x**2)),
     ),
     RubiTestSuiteCase(
         integrand=x*log(x + sqrt(x**2 + 1))*atan(x)/sqrt(x**2 + 1),
@@ -251,6 +279,13 @@ TEST_CASES = [
         integral=-sqrt(2)*atanh(sqrt(2)*(1 - tan(x)**2)/(2*sqrt(tan(x)**4 + 1)))/4,
     ),
     RubiTestSuiteCase(
+        integrand=sin(x)/sqrt(1 - sin(x)**6),
+        variable=x,
+        num_steps=4,
+        integral=sqrt(3)*atanh(sqrt(3)*(sin(x)**2 + 1)*cos(x)/(2*sqrt(1 - sin(x)**6)))/6,
+        alternative_integral=sqrt(3)*atanh(sqrt(3)*(6 - 3*cos(x)**2)*cos(x)/(6*sqrt(cos(x)**6 - 3*cos(x)**4 + 3*cos(x)**2)))/6,
+    ),
+    RubiTestSuiteCase(
         integrand=sqrt(-sqrt(sec(x) - 1) + sqrt(sec(x) + 1)),
         variable=x,
         num_steps=-1,
@@ -269,9 +304,23 @@ TEST_CASES = [
         integral=x*atan(x*sqrt(x**2 + 1)) - sqrt(3)*log(x**2 - sqrt(3)*sqrt(x**2 + 1) + 2)/4 + sqrt(3)*log(x**2 + sqrt(3)*sqrt(x**2 + 1) + 2)/4 - atan(2*sqrt(x**2 + 1) - sqrt(3))/2 - atan(2*sqrt(x**2 + 1) + sqrt(3))/2,
     ),
     RubiTestSuiteCase(
+        integrand=-atan(sqrt(x) - sqrt(x + 1)),
+        variable=x,
+        num_steps=6,
+        integral=sqrt(x)/2 - (x + 1)*atan(sqrt(x) - sqrt(x + 1)),
+        alternative_integral=sqrt(x)/2 - x*atan(sqrt(x))/2 + pi*x/4 - atan(sqrt(x))/2,
+    ),
+    RubiTestSuiteCase(
         integrand=asin(x/sqrt(1 - x**2)),
         variable=x,
         num_steps=4,
         integral=x*asin(x/sqrt(1 - x**2)) + atan(sqrt(1 - 2*x**2)),
+    ),
+    RubiTestSuiteCase(
+        integrand=atan(x*sqrt(1 - x**2)),
+        variable=x,
+        num_steps=6,
+        integral=x*atan(x*sqrt(1 - x**2)) - sqrt(sympy.S.Half + sqrt(5)/2)*atan(sqrt(sympy.S.Half + sqrt(5)/2)*sqrt(1 - x**2)) + sqrt(sympy.S(-1)/2 + sqrt(5)/2)*atanh(sqrt(sympy.S(-1)/2 + sqrt(5)/2)*sqrt(1 - x**2)),
+        alternative_integral=x*atan(x*sqrt(1 - x**2)) - sqrt(2)*atan(sqrt(2)*sqrt(1 - x**2)/sqrt(-1 + sqrt(5)))/sqrt(-1 + sqrt(5)) + sqrt(2)*atanh(sqrt(2)*sqrt(1 - x**2)/sqrt(1 + sqrt(5)))/sqrt(1 + sqrt(5)),
     ),
 ]

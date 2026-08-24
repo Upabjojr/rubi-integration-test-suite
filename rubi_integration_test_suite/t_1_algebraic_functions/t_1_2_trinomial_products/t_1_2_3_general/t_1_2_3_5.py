@@ -116,9 +116,9 @@ TEST_CASES = [
         integral=(g*x)**(m + 1)*(a + b*x**n + c*x**(2*n))**(p + 1)/g,
     ),
     RubiTestSuiteCase(
-        integrand=(A + B*x**n + C*x**(2*n) + D*x**(3*n))/(a + b*x**n + c*x**(2*n))**2,
+        integrand=(A + B*x**n + C*x**(2*n) + Symbol('D')*x**(3*n))/(a + b*x**n + c*x**(2*n))**2,
         variable=x,
         num_steps=4,
-        integral=x*(A*c*(-2*a*c + b**2) - a*(B*b*c - 2*C*a*c + D*a*b) + x**n*(-D*a*b**2 - 2*a*c*(B*c - D*a) + b*c*(A*c + C*a)))/(a*c*n*(-4*a*c + b**2)*(a + b*x**n + c*x**(2*n))) + x*(D*a*b**2 + 2*a*c*(B*c*(1 - n) - D*a*(n + 1)) - b*c*(1 - n)*(A*c + C*a) - (A*c**2*(4*a*c*(1 - 2*n) - b**2*(1 - n)) - a*(4*C*a*c**2 - C*b**2*c*(1 - n) + D*b**3 - 2*b*c*(B*c*n + D*a*(n + 2))))/sqrt(-4*a*c + b**2))*hyper((1, 1/n), (1 + 1/n,), -2*c*x**n/(b + sqrt(-4*a*c + b**2)))/(a*c*n*(b + sqrt(-4*a*c + b**2))*(-4*a*c + b**2)) + x*(D*a*b**2 + 2*a*c*(B*c*(1 - n) - D*a*(n + 1)) - b*c*(1 - n)*(A*c + C*a) + (A*c**2*(4*a*c*(1 - 2*n) - b**2*(1 - n)) - a*(4*C*a*c**2 - C*b**2*c*(1 - n) + D*b**3 - 2*b*c*(B*c*n + D*a*(n + 2))))/sqrt(-4*a*c + b**2))*hyper((1, 1/n), (1 + 1/n,), -2*c*x**n/(b - sqrt(-4*a*c + b**2)))/(a*c*n*(b - sqrt(-4*a*c + b**2))*(-4*a*c + b**2)),
+        integral=x*(A*c*(-2*a*c + b**2) - a*(B*b*c - 2*C*a*c + Symbol('D')*a*b) + x**n*(-Symbol('D')*a*b**2 - 2*a*c*(B*c - Symbol('D')*a) + b*c*(A*c + C*a)))/(a*c*n*(-4*a*c + b**2)*(a + b*x**n + c*x**(2*n))) + x*(Symbol('D')*a*b**2 + 2*a*c*(B*c*(1 - n) - Symbol('D')*a*(n + 1)) - b*c*(1 - n)*(A*c + C*a) - (A*c**2*(4*a*c*(1 - 2*n) - b**2*(1 - n)) - a*(4*C*a*c**2 - C*b**2*c*(1 - n) + Symbol('D')*b**3 - 2*b*c*(B*c*n + Symbol('D')*a*(n + 2))))/sqrt(-4*a*c + b**2))*hyper((1, 1/n), (1 + 1/n,), -2*c*x**n/(b + sqrt(-4*a*c + b**2)))/(a*c*n*(b + sqrt(-4*a*c + b**2))*(-4*a*c + b**2)) + x*(Symbol('D')*a*b**2 + 2*a*c*(B*c*(1 - n) - Symbol('D')*a*(n + 1)) - b*c*(1 - n)*(A*c + C*a) + (A*c**2*(4*a*c*(1 - 2*n) - b**2*(1 - n)) - a*(4*C*a*c**2 - C*b**2*c*(1 - n) + Symbol('D')*b**3 - 2*b*c*(B*c*n + Symbol('D')*a*(n + 2))))/sqrt(-4*a*c + b**2))*hyper((1, 1/n), (1 + 1/n,), -2*c*x**n/(b - sqrt(-4*a*c + b**2)))/(a*c*n*(b - sqrt(-4*a*c + b**2))*(-4*a*c + b**2)),
     ),
 ]

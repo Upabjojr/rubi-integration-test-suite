@@ -86,6 +86,13 @@ TEST_CASES = [
         integral=b**2*cosh(c + d*x)**7/(7*d) + b*(2*a - 3*b)*cosh(c + d*x)**5/(5*d) + (a - 3*b)*(a - b)*cosh(c + d*x)**3/(3*d) - (a - b)**2*cosh(c + d*x)/d,
     ),
     RubiTestSuiteCase(
+        integrand=(a + b*sinh(c + d*x)**2)**2*sinh(c + d*x)**2,
+        variable=x,
+        num_steps=2,
+        integral=b**2*sinh(c + d*x)**3*cosh(c + d*x)**3/(6*d) + b*(4*a - 3*b)*sinh(c + d*x)*cosh(c + d*x)**3/(8*d) + x*(-a**2/2 + 3*a*b/4 - 5*b**2/16) + (8*a**2 - 20*a*b + 11*b**2)*sinh(c + d*x)*cosh(c + d*x)/(16*d),
+        alternative_integral=b*(4*a - 5*b)*sinh(c + d*x)**3*cosh(c + d*x)/(24*d) + x*(-a**2/2 + 3*a*b/4 - 5*b**2/16) + (a + b*sinh(c + d*x)**2)**2*sinh(c + d*x)*cosh(c + d*x)/(6*d) + (16*a**2 - 36*a*b + 15*b**2)*sinh(c + d*x)*cosh(c + d*x)/(48*d),
+    ),
+    RubiTestSuiteCase(
         integrand=(a + b*sinh(c + d*x)**2)**2*sinh(c + d*x),
         variable=x,
         num_steps=3,
@@ -102,6 +109,13 @@ TEST_CASES = [
         variable=x,
         num_steps=4,
         integral=-a**2*atanh(cosh(c + d*x))/d + b**2*cosh(c + d*x)**3/(3*d) + b*(2*a - b)*cosh(c + d*x)/d,
+    ),
+    RubiTestSuiteCase(
+        integrand=(a + b*sinh(c + d*x)**2)**2*csch(c + d*x)**2,
+        variable=x,
+        num_steps=4,
+        integral=-a**2*coth(c + d*x)/d + b**2*sinh(c + d*x)*cosh(c + d*x)/(2*d) + b*x*(2*a - b/2),
+        alternative_integral=-a**2*cosh(c + d*x)**2*coth(c + d*x)/d + b*x*(2*a - b/2) + (2*a**2 + b**2)*sinh(c + d*x)*cosh(c + d*x)/(2*d),
     ),
     RubiTestSuiteCase(
         integrand=(a + b*sinh(c + d*x)**2)**2*csch(c + d*x)**3,

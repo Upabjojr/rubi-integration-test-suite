@@ -1106,6 +1106,13 @@ TEST_CASES = [
         integral=x**2*(c*x**I)**(2*I)*exp(I*a)/((c*x**I)**(4*I)*exp(2*I*a) + 1)**2,
     ),
     RubiTestSuiteCase(
+        integrand=sec(a + 2*log(c*x**(I/2)))**3,
+        variable=x,
+        num_steps=3,
+        integral=-I*x*tan(a + 2*log(c*x**(I/2)))*sec(a + 2*log(c*x**(I/2)))/2 + x*sec(a + 2*log(c*x**(I/2)))/2,
+        alternative_integral=2*x*(c*x**(I/2))**(2*I)*exp(I*a)/((c*x**(I/2))**(4*I)*exp(2*I*a) + 1)**2,
+    ),
+    RubiTestSuiteCase(
         integrand=sec(a + 2*log(c/x**(I/2)))**3,
         variable=x,
         num_steps=3,
@@ -1350,6 +1357,13 @@ TEST_CASES = [
         variable=x,
         num_steps=3,
         integral=-I*x**2*(c*x**I)**(2*I)*exp(I*a)/(-(c*x**I)**(4*I)*exp(2*I*a) + 1)**2,
+    ),
+    RubiTestSuiteCase(
+        integrand=csc(a + 2*log(c*x**(I/2)))**3,
+        variable=x,
+        num_steps=3,
+        integral=I*x*cot(a + 2*log(c*x**(I/2)))*csc(a + 2*log(c*x**(I/2)))/2 + x*csc(a + 2*log(c*x**(I/2)))/2,
+        alternative_integral=-2*I*x*(c*x**(I/2))**(2*I)*exp(I*a)/(-(c*x**(I/2))**(4*I)*exp(2*I*a) + 1)**2,
     ),
     RubiTestSuiteCase(
         integrand=csc(a + 2*log(c/x**(I/2)))**3,

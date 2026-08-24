@@ -242,6 +242,13 @@ TEST_CASES = [
         integral=-10*I*a*sqrt(I*sinh(x))*sqrt(a*csch(x)**3)*sinh(x)*elliptic_f(I*x/2 - pi/4, 2)/21 + 10*a*sqrt(a*csch(x)**3)*cosh(x)/21 - 2*a*sqrt(a*csch(x)**3)*coth(x)*csch(x)/7,
     ),
     RubiTestSuiteCase(
+        integrand=sqrt(a*csch(x)**3),
+        variable=x,
+        num_steps=4,
+        integral=2*I*(I*sinh(x))**(sympy.S(3)/2)*sqrt(a*csch(x)**3)*elliptic_e(I*x/2 - pi/4, 2) - 2*sqrt(a*csch(x)**3)*sinh(x)*cosh(x),
+        alternative_integral=-2*sqrt(a*csch(x)**3)*sinh(x)*cosh(x) - 2*I*sqrt(a*csch(x)**3)*sinh(x)**2*elliptic_e(I*x/2 - pi/4, 2)/sqrt(I*sinh(x)),
+    ),
+    RubiTestSuiteCase(
         integrand=1/sqrt(a*csch(x)**3),
         variable=x,
         num_steps=4,

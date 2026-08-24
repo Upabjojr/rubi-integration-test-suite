@@ -374,6 +374,13 @@ TEST_CASES = [
         integral=-2*(-3)**(sympy.S(1)/4)*atan((-3)**(sympy.S(3)/4)*tanh(x/2)/3)/(3*(1 - (-1)**(sympy.S(2)/3))) - 2*(-3)**(sympy.S(1)/4)*atanh((-3)**(sympy.S(3)/4)*tanh(x/2)/3)/(3*(1 + (-1)**(sympy.S(1)/3))) - sinh(x)/(3 - 3*cosh(x)),
     ),
     RubiTestSuiteCase(
+        integrand=1/(a + b*cosh(x)**4),
+        variable=x,
+        num_steps=10,
+        integral=sqrt(2)*sqrt(sqrt(a) - sqrt(a + b))*atanh((-sqrt(2)*a**(sympy.S(1)/4)*tanh(x) + sqrt(sqrt(a) + sqrt(a + b)))/sqrt(sqrt(a) - sqrt(a + b)))/(4*a**(sympy.S(3)/4)*sqrt(a + b)) - sqrt(2)*sqrt(sqrt(a) - sqrt(a + b))*atanh((sqrt(2)*a**(sympy.S(1)/4)*tanh(x) + sqrt(sqrt(a) + sqrt(a + b)))/sqrt(sqrt(a) - sqrt(a + b)))/(4*a**(sympy.S(3)/4)*sqrt(a + b)) - sqrt(2)*sqrt(sqrt(a) + sqrt(a + b))*log(-sqrt(2)*a**(sympy.S(1)/4)*sqrt(sqrt(a) + sqrt(a + b))*tanh(x) + sqrt(a)*tanh(x)**2 + sqrt(a + b))/(8*a**(sympy.S(3)/4)*sqrt(a + b)) + sqrt(2)*sqrt(sqrt(a) + sqrt(a + b))*log(sqrt(2)*a**(sympy.S(1)/4)*sqrt(sqrt(a) + sqrt(a + b))*tanh(x) + sqrt(a)*tanh(x)**2 + sqrt(a + b))/(8*a**(sympy.S(3)/4)*sqrt(a + b)),
+        alternative_integral=sqrt(2)*(sqrt(a) - sqrt(a + b))*atan((a**(sympy.S(1)/4)*sqrt(sqrt(a)*sqrt(a + b) + a + b) - sqrt(2)*(a + b)**(sympy.S(3)/4)*coth(x))/(a**(sympy.S(1)/4)*sqrt(-sqrt(a)*sqrt(a + b) + a + b)))/(4*a**(sympy.S(3)/4)*(a + b)**(sympy.S(1)/4)*sqrt(-sqrt(a)*sqrt(a + b) + a + b)) - sqrt(2)*(sqrt(a) - sqrt(a + b))*atan((a**(sympy.S(1)/4)*sqrt(sqrt(a)*sqrt(a + b) + a + b) + sqrt(2)*(a + b)**(sympy.S(3)/4)*coth(x))/(a**(sympy.S(1)/4)*sqrt(-sqrt(a)*sqrt(a + b) + a + b)))/(4*a**(sympy.S(3)/4)*(a + b)**(sympy.S(1)/4)*sqrt(-sqrt(a)*sqrt(a + b) + a + b)) - sqrt(2)*(sqrt(a) + sqrt(a + b))*log(-sqrt(2)*a**(sympy.S(1)/4)*sqrt(sqrt(a)*sqrt(a + b) + a + b)*coth(x) + sqrt(a)*(a + b)**(sympy.S(1)/4) + (a + b)**(sympy.S(3)/4)*coth(x)**2)/(8*a**(sympy.S(3)/4)*(a + b)**(sympy.S(1)/4)*sqrt(sqrt(a)*sqrt(a + b) + a + b)) + sqrt(2)*(sqrt(a) + sqrt(a + b))*log(sqrt(2)*a**(sympy.S(1)/4)*sqrt(sqrt(a)*sqrt(a + b) + a + b)*coth(x) + sqrt(a)*(a + b)**(sympy.S(1)/4) + (a + b)**(sympy.S(3)/4)*coth(x)**2)/(8*a**(sympy.S(3)/4)*(a + b)**(sympy.S(1)/4)*sqrt(sqrt(a)*sqrt(a + b) + a + b)),
+    ),
+    RubiTestSuiteCase(
         integrand=1/(a - b*cosh(x)**4),
         variable=x,
         num_steps=4,

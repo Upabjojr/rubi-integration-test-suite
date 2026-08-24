@@ -8840,6 +8840,13 @@ TEST_CASES = [
         integral=atan(sqrt(4*x + 3) - 2) + atan(sqrt(4*x + 3) + 2),
     ),
     RubiTestSuiteCase(
+        integrand=(x - 2)/(sqrt(x - 3)*(x**2 - 8)),
+        variable=x,
+        num_steps=4,
+        integral=sqrt(2)*atan((-1 + sqrt(2))*sqrt(x - 3))/2 + sqrt(2)*atan((1 + sqrt(2))*sqrt(x - 3))/2,
+        alternative_integral=sqrt(2)*atan(sqrt(x - 3)/sqrt(3 - 2*sqrt(2)))/2 + sqrt(2)*atan(sqrt(x - 3)/sqrt(2*sqrt(2) + 3))/2,
+    ),
+    RubiTestSuiteCase(
         integrand=(A + B*x)*sqrt(a + c*x**2)*sqrt(d + e*x),
         variable=x,
         num_steps=7,
@@ -13322,6 +13329,13 @@ TEST_CASES = [
         integral=(d + e*x)**2*(-2*b*e*g + 2*c*d*g + 2*c*e*f)/(c*e**2*(-b*e + 2*c*d)*sqrt(-b*e**2*x - c*e**2*x**2 + d*(-b*e + c*d))) + (-3*b*e*g + 4*c*d*g + 2*c*e*f)*sqrt(-b*e**2*x - c*e**2*x**2 + d*(-b*e + c*d))/(c**2*e**2*(-b*e + 2*c*d)) - (-3*b*e*g + 4*c*d*g + 2*c*e*f)*atan(e*(b + 2*c*x)/(2*sqrt(c)*sqrt(-b*e**2*x - c*e**2*x**2 + d*(-b*e + c*d))))/(2*c**(sympy.S(5)/2)*e**2),
     ),
     RubiTestSuiteCase(
+        integrand=(d + e*x)*(f + g*x)/(-b*d*e - b*e**2*x + c*d**2 - c*e**2*x**2)**(sympy.S(3)/2),
+        variable=x,
+        num_steps=3,
+        integral=(d + e*x)*(-2*b*e*g + 2*c*d*g + 2*c*e*f)/(c*e**2*(-b*e + 2*c*d)*sqrt(-b*e**2*x - c*e**2*x**2 + d*(-b*e + c*d))) - g*atan(e*(b + 2*c*x)/(2*sqrt(c)*sqrt(-b*e**2*x - c*e**2*x**2 + d*(-b*e + c*d))))/(c**(sympy.S(3)/2)*e**2),
+        alternative_integral=(d*(-b*e + 2*c*d) + e*x*(-b*e + 2*c*d))*(-2*b*e*g + 2*c*d*g + 2*c*e*f)/(c*e**2*(-b*e + 2*c*d)**2*sqrt(-b*e**2*x - c*e**2*x**2 + d*(-b*e + c*d))) - g*atan(e*(b + 2*c*x)/(2*sqrt(c)*sqrt(-b*e**2*x - c*e**2*x**2 + d*(-b*e + c*d))))/(c**(sympy.S(3)/2)*e**2),
+    ),
+    RubiTestSuiteCase(
         integrand=(f + g*x)/((d + e*x)*(-b*d*e - b*e**2*x + c*d**2 - c*e**2*x**2)**(sympy.S(3)/2)),
         variable=x,
         num_steps=2,
@@ -15450,6 +15464,13 @@ TEST_CASES = [
         variable=x,
         num_steps=9,
         integral=-806841*sqrt(15)*atanh(sqrt(15)*sqrt(2*x + 3)/5)/15625 + 266*atanh(sqrt(2*x + 3)) - 24409/(3125*sqrt(2*x + 3)) + 102697/(1875*(2*x + 3)**(sympy.S(3)/2)) - (141*x + 111)/(10*(2*x + 3)**(sympy.S(5)/2)*(3*x**2 + 5*x + 2)**2) + (9957*x + 8852)/(50*(2*x + 3)**(sympy.S(5)/2)*(3*x**2 + 5*x + 2)) + 56399/(625*(2*x + 3)**(sympy.S(5)/2)),
+    ),
+    RubiTestSuiteCase(
+        integrand=(10*x + 5 + sqrt(35))/(sqrt(2*x + 1)*(5*x**2 + 3*x + 2)),
+        variable=x,
+        num_steps=6,
+        integral=-2*sqrt(10)*atan((-sqrt(20*x + 10) + sqrt(2 + sqrt(35)))/sqrt(-2 + sqrt(35)))/sqrt(-2 + sqrt(35)) + 2*sqrt(10)*atan((sqrt(20*x + 10) + sqrt(2 + sqrt(35)))/sqrt(-2 + sqrt(35)))/sqrt(-2 + sqrt(35)),
+        alternative_integral=-2*sqrt(10)*atan((-10*sqrt(2*x + 1) + sqrt(20 + 10*sqrt(35)))/sqrt(-20 + 10*sqrt(35)))/sqrt(-2 + sqrt(35)) + 2*sqrt(10)*atan((10*sqrt(2*x + 1) + sqrt(20 + 10*sqrt(35)))/sqrt(-20 + 10*sqrt(35)))/sqrt(-2 + sqrt(35)),
     ),
     RubiTestSuiteCase(
         integrand=(5 - x)*(2*x + 3)**(sympy.S(5)/2)*sqrt(3*x**2 + 5*x + 2),

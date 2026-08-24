@@ -206,6 +206,13 @@ TEST_CASES = [
         integral=sqrt(2)*sqrt((c + d*sin(e + f*x))/(c - d))*(a*sin(e + f*x) + a)**m*(-2*c**2*(2*C*m + C) + c*d*(3*A + 4*B*m - B + 3*C) + d**2*(-4*A*m + A - 3*B + 3*C))*cos(e + f*x)*appellf1(m + sympy.S.Half, sympy.S.Half, sympy.S(3)/2, m + sympy.S(3)/2, sin(e + f*x)/2 + sympy.S.Half, -d*(sin(e + f*x) + 1)/(c - d))/(3*d*f*sqrt(1 - sin(e + f*x))*(c - d)**2*(c + d)*sqrt(c + d*sin(e + f*x))*(2*m + 1)) + (a*sin(e + f*x) + a)**m*(2*A*d**2 - 2*B*c*d + 2*C*c**2)*cos(e + f*x)/(3*d*f*(c + d*sin(e + f*x))**(sympy.S(3)/2)*(c**2 - d**2)) + sqrt(2)*sqrt((c + d*sin(e + f*x))/(c - d))*(a*sin(e + f*x) + a)**(m + 1)*(B*c*d*(1 - 2*m) + 2*C*c**2*(m + 1) - d**2*(-2*A*m + A + 3*C))*cos(e + f*x)*appellf1(m + sympy.S(3)/2, sympy.S.Half, sympy.S(3)/2, m + sympy.S(5)/2, sin(e + f*x)/2 + sympy.S.Half, -d*(sin(e + f*x) + 1)/(c - d))/(3*a*d*f*sqrt(1 - sin(e + f*x))*(c - d)**2*(c + d)*sqrt(c + d*sin(e + f*x))*(2*m + 3)),
     ),
     RubiTestSuiteCase(
+        integrand=(a + b*sin(c + d*x))*(A + B*sin(c + d*x) + C*sin(c + d*x)**2),
+        variable=x,
+        num_steps=2,
+        integral=C*b*cos(c + d*x)**3/(3*d) + x*(B*b/2 + a*(2*A + C)/2) - (B*b + C*a)*sin(c + d*x)*cos(c + d*x)/(2*d) - (A*b + B*a + C*b)*cos(c + d*x)/d,
+        alternative_integral=-C*(a + b*sin(c + d*x))**2*cos(c + d*x)/(3*b*d) + x*(B*b/2 + a*(2*A + C)/2) - (3*B*b - C*a)*sin(c + d*x)*cos(c + d*x)/(6*d) - (a*(3*B*b - C*a) + b**2*(3*A + 2*C))*cos(c + d*x)/(3*b*d),
+    ),
+    RubiTestSuiteCase(
         integrand=(a + b*sin(e + f*x))*(A + B*sin(e + f*x) + C*sin(e + f*x)**2)/sin(e + f*x)**(sympy.S(3)/2),
         variable=x,
         num_steps=5,
@@ -215,6 +222,6 @@ TEST_CASES = [
         integrand=(a + b*sin(e + f*x))**m*(c + d*sin(e + f*x))**n*(A + B*sin(e + f*x) + C*sin(e + f*x)**2),
         variable=x,
         num_steps=0,
-        integral=sympy.Function('Unintegrable')((((Symbol('a') + (Symbol('b') * sympy.sin((Symbol('e') + (Symbol('f') * x))))))**(Symbol('m')) * ((Symbol('c') + (Symbol('d') * sympy.sin((Symbol('e') + (Symbol('f') * x))))))**(Symbol('n')) * (Symbol('A') + (Symbol('B') * sympy.sin((Symbol('e') + (Symbol('f') * x)))) + (Symbol('C') * (sympy.sin((Symbol('e') + (Symbol('f') * x))))**(Integer(2))))), x),
+        integral=sympy.Function('Unintegrable')((a + b*sin(e + f*x))**m*(c + d*sin(e + f*x))**n*(A + B*sin(e + f*x) + C*sin(e + f*x)**2), x),
     ),
 ]

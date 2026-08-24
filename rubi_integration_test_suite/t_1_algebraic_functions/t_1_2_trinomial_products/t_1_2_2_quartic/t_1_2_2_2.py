@@ -44,6 +44,27 @@ TEST_CASES = [
         integral=x*(a + b*x**2)/(a*(a**2 + 2*a*b*x**2 + b**2*x**4)**(sympy.S(3)/4)),
     ),
     RubiTestSuiteCase(
+        integrand=(a**2 + 2*a*b*x**2 + b**2*x**4)**(sympy.S(-5)/4),
+        variable=x,
+        num_steps=3,
+        integral=x*(a + b*x**2)/(3*a*(a**2 + 2*a*b*x**2 + b**2*x**4)**(sympy.S(5)/4)) + 2*x/(3*a**2*(a**2 + 2*a*b*x**2 + b**2*x**4)**(sympy.S(1)/4)),
+        alternative_integral=x/(3*a*(a + b*x**2)*(a**2 + 2*a*b*x**2 + b**2*x**4)**(sympy.S(1)/4)) + 2*x/(3*a**2*(a**2 + 2*a*b*x**2 + b**2*x**4)**(sympy.S(1)/4)),
+    ),
+    RubiTestSuiteCase(
+        integrand=(a**2 + 2*a*b*x**2 + b**2*x**4)**(sympy.S(-7)/4),
+        variable=x,
+        num_steps=4,
+        integral=x*(a + b*x**2)/(5*a*(a**2 + 2*a*b*x**2 + b**2*x**4)**(sympy.S(7)/4)) + 4*x/(15*a**2*(a**2 + 2*a*b*x**2 + b**2*x**4)**(sympy.S(3)/4)) + 8*x*(a + b*x**2)/(15*a**3*(a**2 + 2*a*b*x**2 + b**2*x**4)**(sympy.S(3)/4)),
+        alternative_integral=x/(5*a*(a + b*x**2)*(a**2 + 2*a*b*x**2 + b**2*x**4)**(sympy.S(3)/4)) + 4*x/(15*a**2*(a**2 + 2*a*b*x**2 + b**2*x**4)**(sympy.S(3)/4)) + 8*x*(a + b*x**2)/(15*a**3*(a**2 + 2*a*b*x**2 + b**2*x**4)**(sympy.S(3)/4)),
+    ),
+    RubiTestSuiteCase(
+        integrand=(a**2 + 2*a*b*x**2 + b**2*x**4)**(sympy.S(-9)/4),
+        variable=x,
+        num_steps=5,
+        integral=x*(a + b*x**2)/(7*a*(a**2 + 2*a*b*x**2 + b**2*x**4)**(sympy.S(9)/4)) + 6*x/(35*a**2*(a**2 + 2*a*b*x**2 + b**2*x**4)**(sympy.S(5)/4)) + 8*x*(a + b*x**2)/(35*a**3*(a**2 + 2*a*b*x**2 + b**2*x**4)**(sympy.S(5)/4)) + 16*x/(35*a**4*(a**2 + 2*a*b*x**2 + b**2*x**4)**(sympy.S(1)/4)),
+        alternative_integral=x/(7*a*(a + b*x**2)**3*(a**2 + 2*a*b*x**2 + b**2*x**4)**(sympy.S(1)/4)) + 6*x/(35*a**2*(a + b*x**2)**2*(a**2 + 2*a*b*x**2 + b**2*x**4)**(sympy.S(1)/4)) + 8*x/(35*a**3*(a + b*x**2)*(a**2 + 2*a*b*x**2 + b**2*x**4)**(sympy.S(1)/4)) + 16*x/(35*a**4*(a**2 + 2*a*b*x**2 + b**2*x**4)**(sympy.S(1)/4)),
+    ),
+    RubiTestSuiteCase(
         integrand=1/(a**2 + 2*a*x**2 + b + x**4),
         variable=x,
         num_steps=9,
@@ -3356,6 +3377,13 @@ TEST_CASES = [
         integral=a**3*x**8*sqrt(a**2 + 2*a*b*x**2 + b**2*x**4)/(8*a + 8*b*x**2) + 3*a**2*b*x**10*sqrt(a**2 + 2*a*b*x**2 + b**2*x**4)/(10*a + 10*b*x**2) + a*b**2*x**12*sqrt(a**2 + 2*a*b*x**2 + b**2*x**4)/(4*a + 4*b*x**2) + b**3*x**14*sqrt(a**2 + 2*a*b*x**2 + b**2*x**4)/(14*a + 14*b*x**2),
     ),
     RubiTestSuiteCase(
+        integrand=x**5*(a**2 + 2*a*b*x**2 + b**2*x**4)**(sympy.S(3)/2),
+        variable=x,
+        num_steps=3,
+        integral=a**2*(a + b*x**2)*(a**2 + 2*a*b*x**2 + b**2*x**4)**(sympy.S(3)/2)/(8*b**3) - a*(a**2 + 2*a*b*x**2 + b**2*x**4)**(sympy.S(5)/2)/(5*b**3) + (a + b*x**2)*(a**2 + 2*a*b*x**2 + b**2*x**4)**(sympy.S(5)/2)/(12*b**3),
+        alternative_integral=a**2*(a + b*x**2)**3*sqrt(a**2 + 2*a*b*x**2 + b**2*x**4)/(8*b**3) - a*(a + b*x**2)**4*sqrt(a**2 + 2*a*b*x**2 + b**2*x**4)/(5*b**3) + (a + b*x**2)**5*sqrt(a**2 + 2*a*b*x**2 + b**2*x**4)/(12*b**3),
+    ),
+    RubiTestSuiteCase(
         integrand=x**3*(a**2 + 2*a*b*x**2 + b**2*x**4)**(sympy.S(3)/2),
         variable=x,
         num_steps=3,
@@ -3804,6 +3832,13 @@ TEST_CASES = [
         variable=x,
         num_steps=4,
         integral=-a**2/(4*b**3*(a + b*x**2)*sqrt(a**2 + 2*a*b*x**2 + b**2*x**4)) + a/(b**3*sqrt(a**2 + 2*a*b*x**2 + b**2*x**4)) + (a + b*x**2)*log(a + b*x**2)/(2*b**3*sqrt(a**2 + 2*a*b*x**2 + b**2*x**4)),
+    ),
+    RubiTestSuiteCase(
+        integrand=x**3/(a**2 + 2*a*b*x**2 + b**2*x**4)**(sympy.S(3)/2),
+        variable=x,
+        num_steps=3,
+        integral=x**4/(4*a*(a + b*x**2)*sqrt(a**2 + 2*a*b*x**2 + b**2*x**4)),
+        alternative_integral=a/(4*b**2*(a + b*x**2)*sqrt(a**2 + 2*a*b*x**2 + b**2*x**4)) - 1/(2*b**2*sqrt(a**2 + 2*a*b*x**2 + b**2*x**4)),
     ),
     RubiTestSuiteCase(
         integrand=x/(a**2 + 2*a*b*x**2 + b**2*x**4)**(sympy.S(3)/2),
@@ -4764,6 +4799,13 @@ TEST_CASES = [
         variable=x,
         num_steps=2,
         integral=(d*x)**(m + 1)*(a + b*x**2)*hyper((5, m/2 + sympy.S.Half), (m/2 + sympy.S(3)/2,), -b*x**2/a)/(a**5*d*(m + 1)*sqrt(a**2 + 2*a*b*x**2 + b**2*x**4)),
+    ),
+    RubiTestSuiteCase(
+        integrand=(d*x)**m*(a**2 + 2*a*b*x**2 + b**2*x**4)**p,
+        variable=x,
+        num_steps=2,
+        integral=(d*x)**(m + 1)*(a + b*x**2)*(a**2 + 2*a*b*x**2 + b**2*x**4)**p*hyper((1, m/2 + 2*p + sympy.S(3)/2), (m/2 + sympy.S(3)/2,), -b*x**2/a)/(a*d*(m + 1)),
+        alternative_integral=(d*x)**(m + 1)*(a**2 + 2*a*b*x**2 + b**2*x**4)**p*hyper((-2*p, m/2 + sympy.S.Half), (m/2 + sympy.S(3)/2,), -b*x**2/a)/(d*(1 + b*x**2/a)**(2*p)*(m + 1)),
     ),
     RubiTestSuiteCase(
         integrand=x**7*(a**2 + 2*a*b*x**2 + b**2*x**4)**p,

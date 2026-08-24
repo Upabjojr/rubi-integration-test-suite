@@ -515,7 +515,7 @@ TEST_CASES = [
         integrand=(a + b*tan(c + d*x))**n*sin(c + d*x)**m,
         variable=x,
         num_steps=0,
-        integral=sympy.Function('CannotIntegrate')(((sympy.sin((Symbol('c') + (Symbol('d') * x))))**(Symbol('m')) * ((Symbol('a') + (Symbol('b') * sympy.tan((Symbol('c') + (Symbol('d') * x))))))**(Symbol('n'))), x),
+        integral=sympy.Function('CannotIntegrate')((a + b*tan(c + d*x))**n*sin(c + d*x)**m, x),
     ),
     RubiTestSuiteCase(
         integrand=(a + b*tan(c + d*x))**n*sin(c + d*x)**4,
@@ -545,24 +545,24 @@ TEST_CASES = [
         integrand=(a + b*tan(c + d*x))**n*sin(c + d*x)**3,
         variable=x,
         num_steps=0,
-        integral=sympy.Function('CannotIntegrate')(((sympy.sin((Symbol('c') + (Symbol('d') * x))))**(Integer(3)) * ((Symbol('a') + (Symbol('b') * sympy.tan((Symbol('c') + (Symbol('d') * x))))))**(Symbol('n'))), x),
+        integral=sympy.Function('CannotIntegrate')((a + b*tan(c + d*x))**n*sin(c + d*x)**3, x),
     ),
     RubiTestSuiteCase(
         integrand=(a + b*tan(c + d*x))**n*sin(c + d*x),
         variable=x,
         num_steps=0,
-        integral=sympy.Function('CannotIntegrate')((sympy.sin((Symbol('c') + (Symbol('d') * x))) * ((Symbol('a') + (Symbol('b') * sympy.tan((Symbol('c') + (Symbol('d') * x))))))**(Symbol('n'))), x),
+        integral=sympy.Function('CannotIntegrate')((a + b*tan(c + d*x))**n*sin(c + d*x), x),
     ),
     RubiTestSuiteCase(
         integrand=(a + b*tan(c + d*x))**n*csc(c + d*x),
         variable=x,
         num_steps=0,
-        integral=sympy.Function('CannotIntegrate')((sympy.csc((Symbol('c') + (Symbol('d') * x))) * ((Symbol('a') + (Symbol('b') * sympy.tan((Symbol('c') + (Symbol('d') * x))))))**(Symbol('n'))), x),
+        integral=sympy.Function('CannotIntegrate')((a + b*tan(c + d*x))**n*csc(c + d*x), x),
     ),
     RubiTestSuiteCase(
         integrand=(a + b*tan(c + d*x))**n*csc(c + d*x)**3,
         variable=x,
         num_steps=0,
-        integral=sympy.Function('CannotIntegrate')(((sympy.csc((Symbol('c') + (Symbol('d') * x))))**(Integer(3)) * ((Symbol('a') + (Symbol('b') * sympy.tan((Symbol('c') + (Symbol('d') * x))))))**(Symbol('n'))), x),
+        integral=sympy.Function('CannotIntegrate')((a + b*tan(c + d*x))**n*csc(c + d*x)**3, x),
     ),
 ]

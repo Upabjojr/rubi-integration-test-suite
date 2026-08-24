@@ -224,6 +224,27 @@ TEST_CASES = [
         integral=3*(c*sin(a + b*x))**(sympy.S(5)/3)*cos(a + b*x)*hyper((sympy.S.Half, sympy.S(5)/6), (sympy.S(11)/6,), sin(a + b*x)**2)/(5*b*c*sqrt(cos(a + b*x)**2)),
     ),
     RubiTestSuiteCase(
+        integrand=(c*sin(a + b*x))**(sympy.S(1)/3),
+        variable=x,
+        num_steps=1,
+        integral=-3*c**(sympy.S(1)/3)*sqrt(1 - (c*sin(a + b*x))**(sympy.S(2)/3)/c**(sympy.S(2)/3))*sqrt(sympy.S(9)/2 - 3*sqrt(3)*I/2)*sqrt((-sqrt(3) + I)/(-sqrt(3) + 3*I) + 2*(c*sin(a + b*x))**(sympy.S(2)/3)/(c**(sympy.S(2)/3)*(3 + sqrt(3)*I)))*sqrt((sqrt(3) + I)/(sqrt(3) + 3*I) + 2*(c*sin(a + b*x))**(sympy.S(2)/3)/(c**(sympy.S(2)/3)*(3 - sqrt(3)*I)))*elliptic_e(asin(sqrt(2)*sqrt(1 - (c*sin(a + b*x))**(sympy.S(2)/3)/c**(sympy.S(2)/3))/sqrt(3 + sqrt(3)*I)), (-sqrt(3) + 3*I)/(sqrt(3) + 3*I))*sec(a + b*x)/b + sqrt(2)*c**(sympy.S(1)/3)*sqrt(1 - (c*sin(a + b*x))**(sympy.S(2)/3)/c**(sympy.S(2)/3))*(3 - 3*sqrt(3)*I)*sqrt(3 - sqrt(3)*I)*sqrt((-sqrt(3) + I)/(-sqrt(3) + 3*I) + 2*(c*sin(a + b*x))**(sympy.S(2)/3)/(c**(sympy.S(2)/3)*(3 + sqrt(3)*I)))*sqrt((sqrt(3) + I)/(sqrt(3) + 3*I) + 2*(c*sin(a + b*x))**(sympy.S(2)/3)/(c**(sympy.S(2)/3)*(3 - sqrt(3)*I)))*elliptic_f(asin(sqrt(2)*sqrt(1 - (c*sin(a + b*x))**(sympy.S(2)/3)/c**(sympy.S(2)/3))/sqrt(3 - sqrt(3)*I)), (sqrt(3) + 3*I)/(-sqrt(3) + 3*I))*sec(a + b*x)/(4*b),
+        alternative_integral=3*(c*sin(a + b*x))**(sympy.S(4)/3)*cos(a + b*x)*hyper((sympy.S.Half, sympy.S(2)/3), (sympy.S(5)/3,), sin(a + b*x)**2)/(4*b*c*sqrt(cos(a + b*x)**2)),
+    ),
+    RubiTestSuiteCase(
+        integrand=(c*sin(a + b*x))**(sympy.S(-1)/3),
+        variable=x,
+        num_steps=1,
+        integral=-3*sqrt(2)*sqrt(1 - (c*sin(a + b*x))**(sympy.S(2)/3)/c**(sympy.S(2)/3))*sqrt(3 - sqrt(3)*I)*sqrt((-sqrt(3) + I)/(-sqrt(3) + 3*I) + 2*(c*sin(a + b*x))**(sympy.S(2)/3)/(c**(sympy.S(2)/3)*(3 + sqrt(3)*I)))*sqrt((sqrt(3) + I)/(sqrt(3) + 3*I) + 2*(c*sin(a + b*x))**(sympy.S(2)/3)/(c**(sympy.S(2)/3)*(3 - sqrt(3)*I)))*elliptic_f(asin(sqrt(2)*sqrt(1 - (c*sin(a + b*x))**(sympy.S(2)/3)/c**(sympy.S(2)/3))/sqrt(3 - sqrt(3)*I)), (sqrt(3) + 3*I)/(-sqrt(3) + 3*I))*sec(a + b*x)/(2*b*c**(sympy.S(1)/3)),
+        alternative_integral=3*(c*sin(a + b*x))**(sympy.S(2)/3)*cos(a + b*x)*hyper((sympy.S(1)/3, sympy.S.Half), (sympy.S(4)/3,), sin(a + b*x)**2)/(2*b*c*sqrt(cos(a + b*x)**2)),
+    ),
+    RubiTestSuiteCase(
+        integrand=(c*sin(a + b*x))**(sympy.S(-2)/3),
+        variable=x,
+        num_steps=1,
+        integral=3**(sympy.S(3)/4)*(c*sin(a + b*x))**(sympy.S(1)/3)*sqrt(c**(sympy.S(4)/3)*(1 + (c*sin(a + b*x))**(sympy.S(2)/3)/c**(sympy.S(2)/3) + (c*sin(a + b*x))**(sympy.S(4)/3)/c**(sympy.S(4)/3))/(c**(sympy.S(2)/3) - (c*sin(a + b*x))**(sympy.S(2)/3)*(1 + sqrt(3)))**2)*(c**(sympy.S(2)/3) - (c*sin(a + b*x))**(sympy.S(2)/3))*elliptic_f(acos((c**(sympy.S(2)/3) - (c*sin(a + b*x))**(sympy.S(2)/3)*(1 - sqrt(3)))/(c**(sympy.S(2)/3) - (c*sin(a + b*x))**(sympy.S(2)/3)*(1 + sqrt(3)))), sqrt(3)/4 + sympy.S.Half)*sec(a + b*x)/(2*b*c**(sympy.S(5)/3)*sqrt(-(c*sin(a + b*x))**(sympy.S(2)/3)*(c**(sympy.S(2)/3) - (c*sin(a + b*x))**(sympy.S(2)/3))/(c**(sympy.S(2)/3) - (c*sin(a + b*x))**(sympy.S(2)/3)*(1 + sqrt(3)))**2)),
+        alternative_integral=3*(c*sin(a + b*x))**(sympy.S(1)/3)*cos(a + b*x)*hyper((sympy.S(1)/6, sympy.S.Half), (sympy.S(7)/6,), sin(a + b*x)**2)/(b*c*sqrt(cos(a + b*x)**2)),
+    ),
+    RubiTestSuiteCase(
         integrand=(c*sin(a + b*x))**(sympy.S(-4)/3),
         variable=x,
         num_steps=1,

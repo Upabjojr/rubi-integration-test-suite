@@ -50,6 +50,13 @@ TEST_CASES = [
         integral=-log(3*cot(x/2 + pi/4) + 4)/3,
     ),
     RubiTestSuiteCase(
+        integrand=1/(4*sin(x) + 3*cos(x) + 5),
+        variable=x,
+        num_steps=1,
+        integral=-1/(tan(x/2) + 2),
+        alternative_integral=-(4 - 5*sin(x))/(-12*sin(x) + 16*cos(x)),
+    ),
+    RubiTestSuiteCase(
         integrand=1/(4*sin(x) + 3*cos(x) + 6),
         variable=x,
         num_steps=3,

@@ -500,6 +500,13 @@ TEST_CASES = [
         integral=2*atan(sqrt((1 - (-1)**(sympy.S(2)/5))/(1 + (-1)**(sympy.S(2)/5)))*tan(x/2))/(5*sqrt(1 - (-1)**(sympy.S(4)/5))) + 2*atan(sqrt((1 - (-1)**(sympy.S(4)/5))/(1 + (-1)**(sympy.S(4)/5)))*tan(x/2))/(5*sqrt(1 + (-1)**(sympy.S(3)/5))) - 2*atanh(tan(x/2)/sqrt(-(1 - (-1)**(sympy.S(1)/5))/(1 + (-1)**(sympy.S(1)/5))))/(5*sqrt(-1 + (-1)**(sympy.S(2)/5))) - 2*sqrt(-(1 + (-1)**(sympy.S(3)/5))/(1 - (-1)**(sympy.S(3)/5)))*atanh(sqrt(-(1 + (-1)**(sympy.S(3)/5))/(1 - (-1)**(sympy.S(3)/5)))*tan(x/2))/(5 + 5*(-1)**(sympy.S(3)/5)) + sin(x)/(5*cos(x) + 5),
     ),
     RubiTestSuiteCase(
+        integrand=1/(cos(x)**6 + 1),
+        variable=x,
+        num_steps=7,
+        integral=sqrt(2)*atan(sqrt(2)*tan(x)/2)/6 + atan(tan(x)/sqrt(1 - (-1)**(sympy.S(1)/3)))/(3*sqrt(1 - (-1)**(sympy.S(1)/3))) + atan(tan(x)/sqrt(1 + (-1)**(sympy.S(2)/3)))/(3*sqrt(1 + (-1)**(sympy.S(2)/3))),
+        alternative_integral=sqrt(2)*x/6 - atan(sqrt(1 - (-1)**(sympy.S(1)/3))*cot(x))/(3*sqrt(1 - (-1)**(sympy.S(1)/3))) - atan(sqrt(1 + (-1)**(sympy.S(2)/3))*cot(x))/(3*sqrt(1 + (-1)**(sympy.S(2)/3))) - sqrt(2)*atan(sin(x)*cos(x)/(cos(x)**2 + 1 + sqrt(2)))/6,
+    ),
+    RubiTestSuiteCase(
         integrand=1/(cos(x)**8 + 1),
         variable=x,
         num_steps=9,
