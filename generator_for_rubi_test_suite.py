@@ -30,7 +30,6 @@ from sympy.parsing.mathematica import MathematicaParser
 
 from sympy_wolfram import ffl_to_sympy_short_code
 from sympy_wolfram.interpreter import FFLConverter
-from sympy_wolfram.objects import rewrite_as_standard_sympy
 
 
 # The optional trailing letter ("5.1.4a", "5.1.4b") is part of the section number:
@@ -131,18 +130,20 @@ def _extract_cases(exprs: List, converter: FFLConverter,
             integral_ffl_p = converter.preprocess_test_ffl(integral_ffl)
             # Convert to short code strings in one pass; simplify_code validates
             # via its internal eval round-trip and falls back to verbose code.
-            # `rewrite` (when set) turns Wolfram runtime nodes into their standard
-            # SymPy equivalents before printing (Gamma[a, z] -> uppergamma(a, z)).
-            i_code, _, i_symbols = ffl_to_sympy_short_code(integrand_ffl_p, _RESERVED, rewrite=rewrite)
-            v_code, _, v_symbols = ffl_to_sympy_short_code(variable_ffl_p, _RESERVED, rewrite=rewrite)
-            r_code, _, r_symbols = ffl_to_sympy_short_code(integral_ffl_p, _RESERVED, rewrite=rewrite)
+            # standard_sympy=True: every head with a standard SymPy equivalent is
+            # translated to it (the default mode is frozen for rule generation).
+            # `rewrite` is None (nodes -> standard SymPy, Gamma[a, z] -> uppergamma)
+            # or the identity with --keep-wolfram-nodes.
+            i_code, _, i_symbols = ffl_to_sympy_short_code(integrand_ffl_p, _RESERVED, rewrite=rewrite, standard_sympy=True)
+            v_code, _, v_symbols = ffl_to_sympy_short_code(variable_ffl_p, _RESERVED, rewrite=rewrite, standard_sympy=True)
+            r_code, _, r_symbols = ffl_to_sympy_short_code(integral_ffl_p, _RESERVED, rewrite=rewrite, standard_sympy=True)
             all_symbols.update(i_symbols)
             all_symbols.update(v_symbols)
             all_symbols.update(r_symbols)
             alt_code = None
             if alt_ffl is not None:
                 alt_ffl_p = converter.preprocess_test_ffl(alt_ffl)
-                alt_code, _, alt_symbols = ffl_to_sympy_short_code(alt_ffl_p, _RESERVED, rewrite=rewrite)
+                alt_code, _, alt_symbols = ffl_to_sympy_short_code(alt_ffl_p, _RESERVED, rewrite=rewrite, standard_sympy=True)
                 all_symbols.update(alt_symbols)
         except Exception:
             skipped += 1
@@ -270,7 +271,7 @@ def _render_module(cases: list[Tuple], rel_source: str, converter: FFLConverter,
 def generate_test_suite(source_root: Path, output_root: Path,
                         keep_wolfram_nodes: bool = False) -> List[Tuple]:
     output_root.mkdir(parents=True, exist_ok=True)
-    rewrite = None if keep_wolfram_nodes else rewrite_as_standard_sympy
+    rewrite = (lambda e: e) if keep_wolfram_nodes else None
     (output_root / '__init__.py').write_text(_PKG_INIT, encoding='utf-8', newline="\n")
     (output_root / 'base_test_objects.py').write_text(_BASE_OBJECTS, encoding='utf-8', newline="\n")
 
